@@ -109,6 +109,7 @@ export function hasNewsImageInBody(article: NewsArticle, coverUrl: string): bool
   if (!article.blocks?.length) return htmlMatches(article.content);
   return article.blocks.some((block) => {
     if (block.block_type === "image") return matches(block.data.image?.file);
+    if (block.block_type === "video") return matches(block.data.video?.poster?.file);
     if (block.block_type === "gallery") return block.data.items.some((item) => matches(item.image?.file));
     if (block.block_type === "raw_html") return htmlMatches(block.data.html);
     return false;

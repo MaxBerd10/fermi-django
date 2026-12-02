@@ -37,6 +37,7 @@ export default function RegulatoryDocument({ blocks, inlinePdfBlockId, title }: 
       {preambleEnd > 0 && (
         <div className="regulatory-document__preamble">
           {content.slice(0, preambleEnd).map((block) => {
+            if (block.block_type !== "heading" && block.block_type !== "paragraph") return null;
             const text = block.data.text.trim();
             if (block.block_type === "heading") return block.data.level === 3 ? <h3 key={block.id}>{text}</h3> : <h2 key={block.id}>{text}</h2>;
             // the capitals of an order's head ("MINISTER ... ORDER", its subject) are its title; "[registered ...]" and "(O'z DSt ...)" are notes under it
