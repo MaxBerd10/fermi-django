@@ -24,7 +24,7 @@ let fallbackId = -1000;
 function asMenuNodes(items: FallbackMenuItem[]): MenuNode[] {
   return items.map((item) => ({
     id: fallbackId--,
-    title: item.label,
+    title: item.href === "/virtual-kutubxona" ? i18n.t("nav.virtualLibrary") : item.label,
     urlType: "",
     urlValue: "",
     href: item.href,
@@ -34,7 +34,7 @@ function asMenuNodes(items: FallbackMenuItem[]): MenuNode[] {
 
 // A navigation outage must not leave the header with only Test and Keyslar.
 // The API remains the source of truth; this list is used only if it is unavailable.
-const FALLBACK_MENU = asMenuNodes(navItems as FallbackMenuItem[]);
+const getFallbackMenu = () => asMenuNodes(navItems as FallbackMenuItem[]);
 
 function menuCacheKey(lang: string) {
   return `fjsti_menu_cache_v2_${lang}`;
@@ -70,7 +70,7 @@ export function MenuProvider({ children }: { children: ReactNode }) {
   // Seeding from cache means the navbar renders its links immediately on repeat visits
   // instead of sitting empty for the length of the /menu request; the fetch below still
   // runs in the background so the cache — and the menu shown — stays current.
-  const [menu, setMenu] = useState<MenuNode[]>(cached ?? FALLBACK_MENU);
+  const [menu, setMenu] = useState<MenuNode[]>(() => cached ?? getFallbackMenu());
   const [loading, setLoading] = useState(cached === null);
 
   useEffect(() => {
@@ -82,7 +82,7 @@ export function MenuProvider({ children }: { children: ReactNode }) {
         writeMenuCache(lang, data);
       })
       .catch(() => {
-        if (!cancelled && !hasCachedMenu) setMenu(FALLBACK_MENU);
+        if (!cancelled && !hasCachedMenu) setMenu(getFallbackMenu());
       })
       .finally(() => {
         if (!cancelled) setLoading(false);

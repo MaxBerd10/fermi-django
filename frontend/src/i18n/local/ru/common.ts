@@ -1738,6 +1738,9 @@ export default {
   "keyslar.backToSubjects": "Выбрать другой предмет",
   "nav.more": "Ещё",
   "nav.loyihalarimiz": "Наши проекты",
+  "library.emptyTitle": "Каталог библиотеки пополняется",
+  "library.emptyDescription": "Электронные издания будут добавляться постепенно.",
+  "nav.virtualLibrary": "Виртуальная библиотека",
   "nav.testBaza": "База тестов",
 
   "nav.section.default": "Раздел",

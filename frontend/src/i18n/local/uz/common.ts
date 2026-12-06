@@ -1724,6 +1724,9 @@ export default {
   "keyslar.backToSubjects": "Boshqa fan tanlash",
   "nav.more": "Yana",
   "nav.loyihalarimiz": "Loyihalarimiz",
+  "library.emptyTitle": "Kutubxona hali to‘ldirilmoqda",
+  "library.emptyDescription": "Elektron nashrlar katalogga bosqichma-bosqich qo‘shiladi.",
+  "nav.virtualLibrary": "Virtual kutubxona",
   "nav.testBaza": "Test baza",
 
   "nav.section.default": "Boʻlim",

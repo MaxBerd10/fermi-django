@@ -45,6 +45,35 @@ export const leaderConfig: EntityConfig = {
   ],
 };
 
+export const libraryConfig: EntityConfig = {
+  resource: "library",
+  title: "Virtual kutubxona",
+  addLabel: "Nashr qo‘shish",
+  hint: "E’lon qilingan nashrlar lokal kutubxona katalogida ko‘rinadi.",
+  deleteConfirmField: "title",
+  listColumns: [
+    { key: "title", label: "Nashr nomi" },
+    { key: "subject", label: "Fan yoki yo‘nalish" },
+    { key: "year", label: "Yil" },
+    { key: "published", label: "Holat", kind: "badge", badges: {
+      true: { label: "E’lon qilingan", tone: "green" },
+      false: { label: "Qoralama", tone: "gray" },
+    } },
+  ],
+  fields: [
+    { kind: "text", key: "title", label: "Nashr nomi", required: true },
+    { kind: "text", key: "author", label: "Muallif" },
+    { kind: "text", key: "subject", label: "Fan yoki yo‘nalish", required: true },
+    { kind: "text", key: "publication_type", label: "Nashr turi", required: true },
+    { kind: "text", key: "language", label: "Nashr tili", required: true },
+    { kind: "number", key: "year", label: "Nashr yili", required: true },
+    { kind: "textarea", key: "description", label: "Tavsif" },
+    { kind: "media", key: "pdf", label: "PDF fayli", required: true },
+    { kind: "media", key: "cover", label: "Muqova" },
+    { kind: "checkbox", key: "published", label: "Katalogda e’lon qilish" },
+  ],
+};
+
 export const documentsConfig: EntityConfig = {
   resource: "documents",
   title: "Hujjatlar to'plami",
@@ -531,6 +560,7 @@ export const ALL_ENTITY_CONFIGS = [
   facultyConfig,
   departmentsConfig,
   leaderConfig,
+  libraryConfig,
   documentsConfig,
   documentsitemConfig,
   imgConfig,

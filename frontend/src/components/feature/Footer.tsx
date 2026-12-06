@@ -48,6 +48,7 @@ const TALIM_LINKS = [
 type FooterLink = { labelKey: string; to: string; external?: boolean };
 
 const XIZMAT_LINKS: FooterLink[] = [
+  { labelKey: "nav.virtualLibrary", to: "/virtual-kutubxona" },
   { labelKey: "quickServices.item1.title", to: "/virtual-reception/17" },
   { labelKey: "footer.jcpmJurnali", to: "/yangiliklar" },
   { labelKey: "nav.testBaza", to: "/blog/29/mutaxassisliklar-boyicha-testlar-toplami" },

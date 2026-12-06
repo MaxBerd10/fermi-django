@@ -72,6 +72,7 @@ export const navItems = [
     label: "Talabalar",
     href: "/talabalar",
     children: [
+      { label: "Virtual kutubxona", href: "/virtual-kutubxona" },
       { label: "Bakalavriat", href: "/talabalar/bakalavriat" },
       { label: "Magistratura", href: "/talabalar/magistratura" },
       { label: "Ordinatura", href: "/talabalar/ordinatura" },

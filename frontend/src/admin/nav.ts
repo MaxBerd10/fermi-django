@@ -82,6 +82,7 @@ export const NAV_GROUPS: NavGroup[] = [
     label: "Hujjatlar va o'quv",
     icon: "ri-folder-line",
     items: [
+      { to: "/admin/library", label: "Virtual kutubxona", icon: "ri-book-open-line" },
       { to: "/admin/documents", label: "Hujjatlar to'plami", icon: "ri-folder-line" },
       { to: "/admin/documents-items", label: "Hujjat elementlari", icon: "ri-file-list-line", keywords: "pdf fayl" },
       { to: "/admin/courses", label: "Kurslar", icon: "ri-book-line" },

@@ -49,3 +49,25 @@ class DocumentItem(models.Model):
 
     def __str__(self) -> str:
         return self.title_uz
+
+
+class LibraryPublication(models.Model):
+    """A publication managed by staff and listed in the virtual library."""
+
+    title = models.CharField(max_length=255)
+    author = models.CharField(max_length=255, blank=True)
+    subject = models.CharField(max_length=120)
+    publication_type = models.CharField(max_length=80)
+    language = models.CharField(max_length=60)
+    year = models.PositiveSmallIntegerField()
+    description = models.TextField(blank=True)
+    pdf = models.FileField(max_length=500)
+    cover = models.ImageField(max_length=500, blank=True)
+    size_bytes = models.PositiveBigIntegerField(default=0, editable=False)
+    published = models.BooleanField(default=False, db_index=True)
+
+    class Meta:
+        ordering = ["-year", "-pk"]
+
+    def __str__(self):
+        return self.title

@@ -8,6 +8,7 @@ from .admission_results_views import (
 )
 from .banner_views import AdminBannerViewSet
 from .dashboard_views import AdminDashboardView, AdminLocateView
+from .library_views import AdminLibraryViewSet
 from .documents_views import AdminDocumentItemViewSet, AdminDocumentViewSet
 from .home_views import (
     AdminHomeFactViewSet,
@@ -70,6 +71,7 @@ router.register("admin/connect-leaders", AdminConnectLeaderViewSet, basename="ad
 router.register("admin/pages", AdminPageViewSet, basename="admin-pages")
 router.register("admin/leaders", AdminLeaderViewSet, basename="admin-leaders")
 router.register("admin/leadercategories", AdminLeaderCategoryViewSet, basename="admin-leadercategories")
+router.register("admin/library", AdminLibraryViewSet, basename="admin-library")
 router.register("admin/documents", AdminDocumentViewSet, basename="admin-documents")
 router.register("admin/documents-items", AdminDocumentItemViewSet, basename="admin-documents-items")
 router.register("admin/setting", AdminSettingViewSet, basename="admin-setting")

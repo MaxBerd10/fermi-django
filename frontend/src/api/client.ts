@@ -233,7 +233,7 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<A
   const requestedLang = options.params?.lang;
   const lang = requestedLang === "uz" || requestedLang === "ru" || requestedLang === "en" ? requestedLang : activeLang();
   const method = options.method || "GET";
-  const dedupeKey = method === "GET" ? url : null;
+  const dedupeKey = method === "GET" ? JSON.stringify([url, options.auth, options.raw]) : null;
 
   if (dedupeKey) {
     const pending = inFlightGets.get(dedupeKey);
@@ -348,8 +348,8 @@ function tryRefresh(): Promise<boolean> {
 }
 
 export const apiClient = {
-  get: <T>(path: string, params?: RequestOptions["params"], auth = false) =>
-    request<T>(path, { method: "GET", params, auth }),
+  get: <T>(path: string, params?: RequestOptions["params"], auth = false, raw?: boolean) =>
+    request<T>(path, { method: "GET", params, auth, raw }),
   post: <T>(path: string, body?: unknown, auth = false) =>
     request<T>(path, { method: "POST", body, auth }),
   put: <T>(path: string, body?: unknown, auth = false) =>

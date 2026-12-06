@@ -1724,6 +1724,9 @@ export default {
   "keyslar.backToSubjects": "Choose another subject",
   "nav.more": "More",
   "nav.loyihalarimiz": "Our projects",
+  "library.emptyTitle": "The library catalog is being populated",
+  "library.emptyDescription": "Digital publications will be added gradually.",
+  "nav.virtualLibrary": "Virtual Library",
   "nav.testBaza": "Test bank",
 
   "nav.section.default": "Section",

@@ -40,12 +40,10 @@ const AdminRoutes = lazy(() => import("../admin/AdminRoutes"));
 const TelegramApp = lazy(() => import("../tg/TelegramApp"));
 
 const routes: RouteObject[] = [
-  // Standalone design-concept preview — deliberately outside <Layout/> so
-  // it doesn't inherit the current Navbar/Footer while the client evaluates
-  // the new visual direction. Not linked from anywhere in real navigation.
   {
     element: <Layout />,
     children: [
+      { path: "/virtual-kutubxona", Component: lazy(() => import("../pages/virtual-library/page")) },
       { path: "/", element: <Home /> },
 
       { path: "/yangiliklar", element: <Yangiliklar /> },
