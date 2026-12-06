@@ -40,7 +40,7 @@ class AdminLibrarySerializer(serializers.ModelSerializer):
         name = validate_media(value, {".pdf"})
         with default_storage.open(name, "rb") as file:
             if not file.read(5).startswith(b"%PDF-"):
-                raise serializers.ValidationError("Fayl PDF formatida bo‘lishi kerak.")
+                raise serializers.ValidationError("Fayl PDF formatida boʻlishi kerak.")
         return name
 
     def validate_cover(self, value):
