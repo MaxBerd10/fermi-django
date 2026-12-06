@@ -56,6 +56,8 @@ export async function uploadMedia(file: File): Promise<UploadResult> {
 export function mediaUrl(value: string | null | undefined): string | null {
   if (!value) return null;
   if (/^(https?:)?\/\//.test(value) || value.startsWith("data:") || value.startsWith("blob:")) return value;
+  // a picture that ships with the site (home projects, partners), not an upload: it is not under /media/
+  if (value.startsWith("/images/")) return value;
   return "/media/" + value.replace(/^\/+/, "").replace(/^media\//, "");
 }
 
