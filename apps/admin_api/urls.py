@@ -9,6 +9,7 @@ from .admission_results_views import (
 from .banner_views import AdminBannerViewSet
 from .dashboard_views import AdminDashboardView, AdminLocateView
 from .library_views import AdminLibraryViewSet
+from .search_views import AdminContentSearchView
 from .documents_views import AdminDocumentItemViewSet, AdminDocumentViewSet
 from .home_views import (
     AdminHomeFactViewSet,
@@ -100,6 +101,7 @@ urlpatterns = router.urls + [
     path("admin/dashboard", AdminDashboardView.as_view()),
     path("admin/telegram-bot", AdminTelegramBotView.as_view()),
     path("admin/locate", AdminLocateView.as_view()),
+    path("admin/search", AdminContentSearchView.as_view()),
     path("admin/site-texts", AdminSiteTextsView.as_view()),
     path("admin/media/list", MediaListView.as_view()),
     path("admin/media/upload", MediaUploadView.as_view()),

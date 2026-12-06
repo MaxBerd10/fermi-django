@@ -75,6 +75,11 @@ class AdminPostSerializer(serializers.ModelSerializer):
         ]
 
     def _content(self, obj, lang):
+        # The list of posts shows titles, dates and statuses only: building every body (3 languages, every block) made it slow and let one
+        # broken picture of one post break the whole list. The body is built when ONE post is opened.
+        view = self.context.get("view")
+        if getattr(view, "action", None) == "list":
+            return ""
         request = self.context.get("request")
         return blocks_to_html(obj.page, lang, request=request, skip_types=("gallery",))
 

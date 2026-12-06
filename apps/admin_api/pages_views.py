@@ -57,6 +57,9 @@ class AdminPageSerializer(serializers.ModelSerializer):
         ]
 
     def _content(self, obj, lang):
+        view = self.context.get("view")
+        if getattr(view, "action", None) == "list":  # a list needs no bodies (see the news serializer)
+            return ""
         return blocks_to_html(obj, lang, request=self.context.get("request"), open_raw=True)
 
     def get_content_uz(self, obj):
