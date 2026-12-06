@@ -59,10 +59,10 @@ const demoBooks = [...baseBooks, ...sampleBooks];
 const PAGE_SIZE = 20;
 
 const filterFields = [
-  { label: "Fan yoki yo‘nalish", field: "subject" },
-  { label: "Nashr turi", field: "type" },
-  { label: "Nashr tili", field: "language" },
-  { label: "Nashr yili", field: "year" },
+  { labelKey: "library.filter.subject", field: "subject" },
+  { labelKey: "library.filter.type", field: "type" },
+  { labelKey: "library.filter.language", field: "language" },
+  { labelKey: "library.filter.year", field: "year" },
 ] as const;
 
 type FilterOptions = Record<(typeof filterFields)[number]["field"], (string | number)[]>;
@@ -150,14 +150,15 @@ export default function VirtualLibrary() {
 
   const filterGroups = filterFields.map(group => ({
     ...group,
+    label: t(group.labelKey),
     options: demo
       ? [...new Set(demoBooks.map(book => String(book[group.field])))].sort(
         (a, b) => group.field === "year" ? Number(b) - Number(a) : a.localeCompare(b, "uz"),
       )
       : (facets?.[group.field] ?? []).map(String),
   }));
-  const activeFilters = filterFields.flatMap(({ field, label }) =>
-    [...new Set(params.getAll(field))].map(option => ({ field, label, option })),
+  const activeFilters = filterFields.flatMap(({ field, labelKey }) =>
+    [...new Set(params.getAll(field))].map(option => ({ field, label: t(labelKey), option })),
   );
   const currentBook = record?.id === serverDetailId ? record?.book : undefined;
   const localBooks = demo ? demoBooks : [];
@@ -222,18 +223,18 @@ export default function VirtualLibrary() {
       {!bookId && (
       <form className="vl-search" onSubmit={event => { event.preventDefault(); update("q", draft.trim()); }}>
         <Search size={20} aria-hidden="true" />
-        <input type="search" aria-label="Kitob nomi yoki muallif bo‘yicha qidirish" placeholder="Kitob nomi yoki muallif bo‘yicha qidirish" value={draft} onChange={event => setDraft(event.target.value)} />
-        <button type="submit">Qidirish</button>
+        <input type="search" aria-label={t("library.searchPlaceholder")} placeholder={t("library.searchPlaceholder")} value={draft} onChange={event => setDraft(event.target.value)} />
+        <button type="submit">{t("library.search")}</button>
       </form>
       )}
       {bookId && !detail ? (
         <div className="vl-empty" role="status">
-          <p>{detailLoading ? "Nashr yuklanmoqda…" : "Nashr topilmadi yoki yuklab bo‘lmadi."}</p>
-          <button className="vl-text-button" onClick={backToCatalog}>Katalogga qaytish</button>
+          <p>{detailLoading ? t("library.recordLoading") : t("library.recordNotFound")}</p>
+          <button className="vl-text-button" onClick={backToCatalog}>{t("library.backToCatalog")}</button>
         </div>
       ) : detail ? (
         <section className="vl-detail" aria-labelledby="vl-detail-title">
-          <button className="vl-text-button" onClick={backToCatalog}><ArrowLeft size={17} /> Katalogga qaytish</button>
+          <button className="vl-text-button" onClick={backToCatalog}><ArrowLeft size={17} /> {t("library.backToCatalog")}</button>
           <div className="vl-detail-body">
             <div className={`vl-cover vl-cover-${detail.color}`} aria-hidden="true">
               {detail.cover ? <img src={detail.cover} alt="" /> : (
@@ -248,20 +249,20 @@ export default function VirtualLibrary() {
             <div className="vl-detail-actions">
               {detail.file && (
                 <>
-                  <a className="vl-read" href={pdfUrl(detail.file)} target="_blank" rel="noopener noreferrer"><ExternalLink size={16} /> Onlayn o‘qish</a>
-                  <a className="vl-download" href={pdfUrl(detail.file)} download><Download size={16} /> Yuklab olish</a>
+                  <a className="vl-read" href={pdfUrl(detail.file)} target="_blank" rel="noopener noreferrer"><ExternalLink size={16} /> {t("library.readOnline")}</a>
+                  <a className="vl-download" href={pdfUrl(detail.file)} download><Download size={16} /> {t("library.download")}</a>
                 </>
               )}
               <button className="vl-save" type="button" aria-pressed={savedIds.includes(detail.id)} onClick={() => toggleSaved(detail.id)}>
-                <Bookmark size={16} aria-hidden="true" /> {savedIds.includes(detail.id) ? "Saqlangan" : "Saqlash"}
+                <Bookmark size={16} aria-hidden="true" /> {savedIds.includes(detail.id) ? t("library.saved") : t("library.save")}
               </button>
             </div>
             <div className="vl-detail-info">
               {detailInfo?.description && <p>{detailInfo.description}</p>}
               {!detail.file && <p>Namuna · fayl biriktirilmagan</p>}
               <dl>
-                <div><dt>Fan yoki yo‘nalish</dt><dd>{detail.subject}</dd></div>
-                {detailInfo && <div><dt>Fayl</dt><dd>PDF · {detailInfo.size}</dd></div>}
+                <div><dt>{t("library.filter.subject")}</dt><dd>{detail.subject}</dd></div>
+                {detailInfo && <div><dt>{t("library.file")}</dt><dd>PDF · {detailInfo.size}</dd></div>}
               </dl>
             </div>
           </div>
@@ -276,16 +277,16 @@ export default function VirtualLibrary() {
             onClick={() => setFiltersOpen(open => !open)}
           >
             <SlidersHorizontal size={16} aria-hidden="true" />
-            {activeFilters.length ? `Filtrlar (${activeFilters.length})` : "Filtrlar"}
+            {activeFilters.length ? t("library.filtersCount", { count: activeFilters.length }) : t("library.filters")}
             <ChevronDown size={16} aria-hidden="true" />
           </button>
-          <aside id="vl-catalog-filters" className="vl-filters" data-open={filtersOpen} aria-label="Katalog filtrlari">
-            <div className="vl-filter-heading"><h2>Filtrlar</h2><button className="vl-text-button" onClick={clearFilters}>Tozalash</button></div>
+          <aside id="vl-catalog-filters" className="vl-filters" data-open={filtersOpen} aria-label={t("library.filtersLabel")}>
+            <div className="vl-filter-heading"><h2>{t("library.filters")}</h2><button className="vl-text-button" onClick={clearFilters}>{t("library.clear")}</button></div>
             {filterGroups.map(({ label, field, options }) => (
               <details key={field} open>
                 <summary>{label}<ChevronDown size={16} aria-hidden="true" /></summary>
                 {field === "subject" && allSubjects && (
-                  <input className="vl-subject-search" type="search" aria-label="Fan nomini qidirish" placeholder="Fan nomini qidirish" value={subjectQuery} onChange={event => setSubjectQuery(event.target.value)} />
+                  <input className="vl-subject-search" type="search" aria-label={t("library.subjectSearch")} placeholder={t("library.subjectSearch")} value={subjectQuery} onChange={event => setSubjectQuery(event.target.value)} />
                 )}
                 {(field === "subject"
                   ? allSubjects
@@ -299,39 +300,39 @@ export default function VirtualLibrary() {
                 ))}
                 {field === "subject" && options.length > 6 && (
                   <button className="vl-text-button" type="button" onClick={() => setAllSubjects(open => !open)}>
-                    {allSubjects ? "Kamroq ko‘rsatish" : "Barchasini ko‘rish"}
+                    {allSubjects ? t("library.showLess") : t("library.showAll")}
                   </button>
                 )}
               </details>
             ))}
           </aside>
-          <section className="vl-results" aria-label="Katalog natijalari">
+          <section className="vl-results" aria-label={t("library.resultsLabel")}>
             <div className="vl-results-head">
-              <h2>{savedOnly ? "Saqlangan nashrlar" : "Katalog"} <span aria-live="polite">{total} ta nashr</span></h2>
+              <h2>{savedOnly ? t("library.savedTitle") : t("library.catalog")} <span aria-live="polite">{t("library.count", { count: total })}</span></h2>
               <button className="vl-save" type="button" aria-pressed={savedOnly} onClick={() => update("saved", savedOnly ? "" : "1")}>
-                <Bookmark size={16} aria-hidden="true" /> Saqlanganlar ({savedCount})
+                <Bookmark size={16} aria-hidden="true" /> {t("library.savedFilter", { count: savedCount })}
               </button>
-              <label>Saralash <select value={sort} onChange={event => update("sort", event.target.value)}><option value="newest">Nashr yili</option><option value="title">Nomi bo‘yicha</option></select></label>
+              <label>{t("library.sort")} <select value={sort} onChange={event => update("sort", event.target.value)}><option value="newest">{t("library.filter.year")}</option><option value="title">{t("library.sortTitle")}</option></select></label>
             </div>
             {activeFilters.length > 0 && (
-              <ul className="vl-active-filters" aria-label="Tanlangan filtrlar">
+              <ul className="vl-active-filters" aria-label={t("library.activeFilters")}>
                 {activeFilters.map(({ field, label, option }) => (
                   <li key={`${field}-${option}`}>
-                    <button type="button" aria-label={`${label}: ${option} filtrini olib tashlash`} onClick={() => setFilter(field, option, false)}>
+                    <button type="button" aria-label={t("library.removeFilter", { label, option })} onClick={() => setFilter(field, option, false)}>
                       {option}<X size={14} aria-hidden="true" />
                     </button>
                   </li>
                 ))}
-                <li><button className="vl-clear-active" type="button" onClick={clearFilters}>Filtrlarni tozalash</button></li>
+                <li><button className="vl-clear-active" type="button" onClick={clearFilters}>{t("library.clearFilters")}</button></li>
               </ul>
             )}
-            {catalogLoading ? <p role="status">Nashrlar yuklanmoqda…</p> : loadError ? <p role="status">Nashrlarni yuklab bo‘lmadi.</p> : pageResults.length ? <table className="vl-table">
-              <thead><tr><th scope="col">Nashr nomi</th><th scope="col">Muallif</th><th scope="col">Til</th><th scope="col">Amallar</th></tr></thead>
+            {catalogLoading ? <p role="status">{t("library.loading")}</p> : loadError ? <p role="status">{t("library.loadError")}</p> : pageResults.length ? <table className="vl-table">
+              <thead><tr><th scope="col">{t("library.col.title")}</th><th scope="col">{t("library.col.author")}</th><th scope="col">{t("library.col.language")}</th><th scope="col">{t("library.col.actions")}</th></tr></thead>
               <tbody>{pageResults.map(book => (
                 <tr key={book.id}>
                   <td><div className="vl-publication"><span className={`vl-cover vl-cover-${book.color}`} aria-hidden="true">{book.cover ? <img src={book.cover} alt="" loading="lazy" /> : <><BookOpen size={19} strokeWidth={1.4} /><small>FerMI</small></>}</span><div><button className="vl-book-title" onClick={() => update("book", book.id)}>{book.title}</button><small>{book.subject} · {book.type} · {book.year}</small></div></div></td>
                   <td className="vl-author">{book.author || "—"}</td><td className="vl-language">{book.language}</td>
-                  <td>{book.file ? <div className="vl-actions"><a className="vl-read" href={pdfUrl(book.file)} target="_blank" rel="noopener noreferrer"><ExternalLink size={16} /> Onlayn o‘qish</a><a className="vl-download" href={pdfUrl(book.file)} download><Download size={16} /> Yuklab olish</a></div> : <span className="vl-note">Namuna · fayl biriktirilmagan</span>}</td>
+                  <td>{book.file ? <div className="vl-actions"><a className="vl-read" href={pdfUrl(book.file)} target="_blank" rel="noopener noreferrer"><ExternalLink size={16} /> {t("library.readOnline")}</a><a className="vl-download" href={pdfUrl(book.file)} download><Download size={16} /> {t("library.download")}</a></div> : <span className="vl-note">Namuna · fayl biriktirilmagan</span>}</td>
                 </tr>
               ))}</tbody>
             </table> : !savedOnly && !query.trim() && activeFilters.length === 0 ? (
@@ -340,7 +341,7 @@ export default function VirtualLibrary() {
                 <h3>{t("library.emptyTitle")}</h3>
                 <p>{t("library.emptyDescription")}</p>
               </div>
-            ) : <div className="vl-empty"><Search size={28} /><h3>{savedOnly && !savedCount ? "Hali nashr saqlanmagan" : "Nashr topilmadi"}</h3>{savedOnly && !savedCount ? <button className="vl-text-button" onClick={() => update("saved", "")}>Katalogga qaytish</button> : <button className="vl-text-button" onClick={clear}><X size={16} /> Qidiruv va filtrlarni tozalash</button>}</div>}
+            ) : <div className="vl-empty"><Search size={28} /><h3>{savedOnly && !savedCount ? t("library.noSaved") : t("library.notFound")}</h3>{savedOnly && !savedCount ? <button className="vl-text-button" onClick={() => update("saved", "")}>{t("library.backToCatalog")}</button> : <button className="vl-text-button" onClick={clear}><X size={16} /> {t("library.clearSearch")}</button>}</div>}
             {totalPages > 1 && (
               <div className="vl-pagination">
                 <span>{offset + 1}–{offset + pageResults.length} / {total}</span>
@@ -350,7 +351,7 @@ export default function VirtualLibrary() {
                 }} />
               </div>
             )}
-            {facetError && !demo && <p className="vl-note" role="status">Filtr variantlarini yuklab bo‘lmadi.</p>}
+            {facetError && !demo && <p className="vl-note" role="status">{t("library.facetError")}</p>}
             {demo && <p className="vl-note">Sinov katalogida institutning ikkita PDF nashri va namuna yozuvlari bor.</p>}
           </section>
         </div>
