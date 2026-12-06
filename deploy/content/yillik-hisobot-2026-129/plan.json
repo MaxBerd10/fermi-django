@@ -1,0 +1,18 @@
+[
+ {
+  "slug": "institut-missiyasi-va-kelajak-tasavvuri",
+  "order": 1,
+  "lang": "en",
+  "field": "text",
+  "old": "Ferghana Medical Institute of Public Health Mission",
+  "new": "Fergana Medical Institute of Public Health Mission"
+ },
+ {
+  "slug": "institut-missiyasi-va-kelajak-tasavvuri",
+  "order": 5,
+  "lang": "en",
+  "field": "alt",
+  "old": "Ferghana Medical Institute of Public Health Mission",
+  "new": "Fergana Medical Institute of Public Health Mission"
+ }
+]
