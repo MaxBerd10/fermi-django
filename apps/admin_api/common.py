@@ -102,6 +102,8 @@ class SingletonAdminViewSet:
     return instead of an empty list the frontend can't PUT to."""
 
     model = None
+    # One record that always exists: it is read and changed, never created (a second POST was a 500 "duplicate key") or deleted.
+    http_method_names = ["get", "put", "patch", "head", "options"]
 
     def get_queryset(self):
         self.model.get_solo()

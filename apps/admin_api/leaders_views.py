@@ -57,6 +57,15 @@ def _apply_category_id(staff: StaffMember, category_id: int | None) -> None:
         staff.faculty_id = category_id - _FACULTY_OFFSET
 
 
+def _whole_number(value, default, minimum, maximum):
+    """A page number from the address bar: junk, zero, negative or huge values fall back to something sensible instead of a 500."""
+    try:
+        number = int(value)
+    except (TypeError, ValueError):
+        return default
+    return min(max(number, minimum), maximum)
+
+
 class AdminLeaderCategoryViewSet(viewsets.ViewSet):
     permission_classes = [IsAuthenticated, IsAdminStaff]
     pagination_class = AdminPagination
@@ -70,8 +79,8 @@ class AdminLeaderCategoryViewSet(viewsets.ViewSet):
             rows.append({"id": _FACULTY_OFFSET + f.id, "title_uz": f"Fakultet: {f.name_uz}", "title_ru": f.name_ru, "title_en": f.name_en, "status": 1})
         for d in Department.objects.order_by("name_uz"):
             rows.append({"id": _DEPARTMENT_OFFSET + d.id, "title_uz": f"Kafedra: {d.name_uz}", "title_ru": d.name_ru, "title_en": d.name_en, "status": 1})
-        page = int(request.query_params.get("page", 1))
-        page_size = int(request.query_params.get("pageSize", 100))
+        page = _whole_number(request.query_params.get("page"), default=1, minimum=1, maximum=100_000)
+        page_size = _whole_number(request.query_params.get("pageSize"), default=100, minimum=1, maximum=500)
         start = (page - 1) * page_size
         return Response({
             "count": len(rows),

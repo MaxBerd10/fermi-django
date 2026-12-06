@@ -148,6 +148,9 @@ class AdminVideoClipSerializer(serializers.ModelSerializer):
         video_path = media_relative_path(str(data.get("video") or ""))
         if video_path and video_path != (instance.file.name if instance.file else ""):
             instance.file = video_path
+        if not instance.youtube_id and not instance.file:
+            # an empty video would be saved as a blank "Video #N" row that shows nothing on the site
+            raise serializers.ValidationError({"url": ["YouTube havolasini yozing yoki video faylni yuklang."]})
         instance.save()
         return instance
 

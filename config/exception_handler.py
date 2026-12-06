@@ -14,6 +14,7 @@ wrap its own full_clean() call.
 import re
 
 from django.core.exceptions import ValidationError as DjangoValidationError
+from django.db import DataError
 from django.db.models import ProtectedError
 from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
@@ -69,7 +70,20 @@ def _translate(value):
     return value
 
 
+_TOO_LONG = re.compile(r"value too long for type character varying\((\d+)\)")
+
+
 def exception_handler(exc, context):
+    if isinstance(exc, DataError):
+        # A text longer than its column (a long headline pasted into a title) used to be a bare 500: the form said "error" and nothing
+        # was saved. Say what is wrong and how long the text may be.
+        match = _TOO_LONG.search(str(exc))
+        if match:
+            return Response(
+                {"detail": f"Matnlardan biri juda uzun: eng ko'pi bilan {match.group(1)} ta belgi bo'lishi mumkin. Uni qisqartirib, qayta saqlang."},
+                status=400,
+            )
+        return Response({"detail": "Kiritilgan qiymatlardan biri noto'g'ri yoki juda katta. Tekshirib, qayta saqlang."}, status=400)
     if isinstance(exc, ProtectedError):
         # Deleting something another record still points at (an image used as a video poster, a document
         # a schedule needs...) used to be a bare 500; it is a normal, explainable 400.
