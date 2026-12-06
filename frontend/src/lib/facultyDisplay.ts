@@ -18,5 +18,3 @@ export function getFacultyRoleKey(leader: Leader, facultyTitle: string, index: n
   return "faculty.role.deputy";
 }
 
-export type FacultyRoleTone = "dean" | "education" | "youth" | "international" | "deputy";
-

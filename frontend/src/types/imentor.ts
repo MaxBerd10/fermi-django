@@ -85,15 +85,6 @@ export interface ImentorStatsResponse {
   by_subject: ImentorSubjectStat[];
 }
 
-export interface ImentorScenariosResponse {
-  count: number;
-  page: number;
-  page_size: number;
-  count_available: number;
-  count_returned: number;
-  results: ImentorCaseScenario[];
-}
-
 /** One document in iMentor: a set of questions (or clinical cases) on one topic of a subject's syllabus. */
 export interface ImentorDocument {
   id: number;
