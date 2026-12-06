@@ -78,11 +78,21 @@ export default function MediaPicker({ label, value, onChange }: MediaPickerProps
           Kutubxonadan
         </button>
         {value && (
-          <button type="button" onClick={() => onChange("")} className="text-sm text-foreground-500 hover:text-red-600 cursor-pointer">
-            Olib tashlash
+          <button
+            type="button"
+            onClick={() => onChange("")}
+            className="h-10 px-4 rounded-md border border-red-200 text-sm font-medium text-red-700 hover:bg-red-50 cursor-pointer flex items-center gap-2"
+          >
+            <i className="ri-delete-bin-line w-4 h-4 flex items-center justify-center" />
+            {IMAGE_EXT.test(previewUrl) ? "Rasmni o'chirish" : "Faylni o'chirish"}
           </button>
         )}
       </div>
+      {value && (
+        <p className="mt-1.5 text-xs text-foreground-500">
+          «Almashtirish» yangi rasm yuklaydi, «O'chirish» rasmni olib tashlaydi. O'zgarish «Saqlash» bosilgandan keyin saytda ko'rinadi.
+        </p>
+      )}
       <input ref={inputRef} type="file" className="hidden" onChange={onFileSelected} accept=".jpg,.jpeg,.png,.gif,.webp,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx" />
       {error && <p className="mt-1 text-xs text-red-600">{error}</p>}
       {libraryOpen && (

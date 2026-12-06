@@ -76,3 +76,24 @@ export async function translateTexts<K extends string>(
   );
   return Object.fromEntries(data.translations.map((t) => [t.lang, t.texts]));
 }
+
+export interface AdminSearchNews {
+  id: number;
+  title: string;
+  date: string | null;
+  category: string | null;
+  category_name: string | null;
+  status: 0 | 1;
+}
+
+export interface AdminSearchPage {
+  id: number;
+  title: string;
+  slug: string;
+}
+
+/** The quick search of the panel: news posts and pages by what they are called (apps/admin_api/search_views.py). */
+export async function searchAdminContent(query: string) {
+  const { data } = await apiClient.get<{ news: AdminSearchNews[]; pages: AdminSearchPage[] }>("admin/search", { q: query }, true);
+  return data;
+}

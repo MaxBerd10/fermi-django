@@ -253,7 +253,7 @@ export default function AdminLayout() {
               className="flex h-10 min-w-0 flex-1 cursor-pointer items-center gap-2.5 rounded-lg border border-background-300 bg-background-100 px-3 text-left text-sm text-foreground-500 hover:border-primary-300 sm:max-w-md sm:flex-none sm:basis-96"
             >
               <i className="ri-search-line text-base" aria-hidden="true" />
-              <span className="flex-1 truncate">Bo'limni qidirish...</span>
+              <span className="flex-1 truncate">Yangilik, sahifa yoki bo'lim qidirish...</span>
               <kbd className="hidden rounded border border-background-300 bg-background-50 px-1.5 py-0.5 text-[11px] text-foreground-500 sm:block">Ctrl K</kbd>
             </button>
 

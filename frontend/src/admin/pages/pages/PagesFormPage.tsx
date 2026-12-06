@@ -8,6 +8,7 @@ import PageHeader from "@/admin/components/PageHeader";
 import PagePlacement from "@/admin/components/PagePlacement";
 import RichTextEditor from "@/admin/components/RichTextEditor";
 import { useToast } from "@/admin/components/Toast";
+import { useConfirm } from "@/admin/components/ConfirmDialog";
 import { nowLabel, useUnsavedGuard } from "@/admin/components/useUnsavedGuard";
 import { ApiError } from "@/types/api";
 import type { PageLayout } from "@/types/content";
@@ -48,6 +49,7 @@ export default function PagesFormPage() {
   const location = useLocation();
   const justCreated = Boolean((location.state as { created?: boolean } | null)?.created);
   const toast = useToast();
+  const confirm = useConfirm();
 
   const [form, setForm] = useState<Partial<AdminPage>>(EMPTY);
   const [initial, setInitial] = useState(() => JSON.stringify(EMPTY));
@@ -77,6 +79,23 @@ export default function PagesFormPage() {
 
   function set<K extends keyof AdminPage>(key: K, value: AdminPage[K]) {
     setForm((f) => ({ ...f, [key]: value }));
+  }
+
+  async function onDelete() {
+    const ok = await confirm({
+      title: `«${form.title_uz || form.slug || "Sahifa"}» o'chirilsinmi?`,
+      message: "Agar bu sahifa menyuda bo'lsa, menyudagi havola «topilmadi» xatosini beradi. Avval Menyu daraxtidan olib tashlang. O'chirilgan sahifani qaytarib bo'lmaydi.",
+      confirmLabel: "Ha, o'chirish",
+      danger: true,
+    });
+    if (!ok) return;
+    try {
+      await pagesApi.remove(Number(id));
+      toast.success("Sahifa o'chirildi.");
+      navigate("/admin/pages");
+    } catch (err) {
+      toast.error(adminErrorMessage(err, "O'chirib bo'lmadi."));
+    }
   }
 
   async function onSubmit(e: React.FormEvent) {
@@ -218,7 +237,7 @@ export default function PagesFormPage() {
           {fieldErrors[`content_${lang}`] && <p className="mt-1 text-xs text-red-600">{fieldErrors[`content_${lang}`][0]}</p>}
         </section>
 
-        <FormActionBar backTo="/admin/pages" saving={saving} dirty={dirty} savedAt={savedAt} />
+        <FormActionBar backTo="/admin/pages" saving={saving} dirty={dirty} savedAt={savedAt} onDelete={isNew ? undefined : onDelete} />
       </form>
     </div>
   );

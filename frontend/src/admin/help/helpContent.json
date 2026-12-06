@@ -8,7 +8,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Admin panel manzili: fermi.uz/admin. Login va parol bilan kirasiz. Saytning oʻzini koʻrish uchun yuqori oʻngdagi «Saytni koʻrish» tugmasini bosing. Kerakli boʻlimni tez topish uchun yuqoridagi qidiruv oynasiga soʻz yozing (yoki klaviaturada Ctrl+K bosing): masalan «rasm» yoki «parol»."
+          "text": "Admin panel manzili: fermi.uz/admin. Login va parol bilan kirasiz. Saytning oʻzini koʻrish uchun yuqori oʻngdagi «Saytni koʻrish» tugmasini bosing. Kerakli yangilik, sahifa yoki boʻlimni tez topish uchun yuqoridagi qidiruv oynasiga soʻz yozing (yoki klaviaturada Ctrl+K bosing): masalan «innomix», «bakalavr», «rasm» yoki «parol». Yangilik va sahifalarni nomining bir qismi bilan ham topadi, Enter bosilsa oʻsha yozuv tahrirlash uchun ochiladi."
         },
         {
           "type": "steps",
@@ -116,7 +116,7 @@
           "type": "tip",
           "title": "Topolmayapsizmi?",
           "items": [
-            "Admin panelning yuqorisidagi qidiruv oynasiga soʻz yozing yoki Ctrl+K bosing: masalan «rasm», «parol», «telefon».",
+            "Admin panelning yuqorisidagi qidiruv oynasiga soʻz yozing yoki Ctrl+K bosing: masalan yangilik nomidan «innomix», sahifadan «bakalavr», boʻlimdan «rasm» yoki «parol». Natijalar «Yangiliklar», «Sahifalar» va «Boʻlimlar» boʻyicha guruhlangan.",
             "Saytdagi biror yozuvni oʻzgartirmoqchi boʻlsangiz, «Sayt matnlari» da oʻsha yozuvning bir qismini qidiruvga yozing."
           ]
         }
@@ -196,12 +196,12 @@
               "Punktlar roʻyxati. Diqqat: saytda roʻyxat raqamlangan koʻrinishda chiqadi."
             ],
             [
-              "Rasm (yuklash / kutubxonadan)",
-              "Matn ichiga rasm qoʻyadi."
+              "Rasm / Kutubxona",
+              "Matn ichiga rasm qoʻyadi: «Rasm» kompyuterdan yuklaydi, «Kutubxona» oldin yuklanganini tanlaydi."
             ],
             [
-              "Fayl qoʻshish",
-              "PDF, Word, Excel faylni qoʻshadi (keyingi boʻlimga qarang)."
+              "Fayl / PDF",
+              "PDF, Word, Excel faylni biriktiradi (keyingi boʻlimga qarang)."
             ],
             [
               "Bekor qilish / Qaytarish",
@@ -233,7 +233,7 @@
           "title": "Qadamlar",
           "items": [
             "Yangilik yoki sahifaning OʻZBEKCHA matn oynasida, kerakli joyga kursorni qoʻying.",
-            "Asboblar panelidagi «Fayl qoʻshish» belgisini bosing va faylni tanlang (25 MB gacha; PDF, DOC/DOCX, XLS/XLSX, PPT/PPTX).",
+            "Asboblar panelidagi koʻk «Fayl / PDF» tugmasini bosing va faylni tanlang (25 MB gacha; PDF, DOC/DOCX, XLS/XLSX, PPT/PPTX).",
             "Matnda koʻk ramkali «Hujjat: … (saqlaganingizda sahifaga qoʻshiladi)» qatori paydo boʻladi.",
             "«Saqlash» ni bosing. Saytda faylning nomi, turi, hajmi va «Brauzerda ochish» / «Yuklab olish» tugmalari bor tayyor karta chiqadi."
           ]

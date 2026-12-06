@@ -12,11 +12,15 @@ interface Props {
   saveLabel?: string;
   /** Extra buttons to the left of "Saqlash" (e.g. "Saytda ko'rish"). */
   children?: ReactNode;
+  /** When given, a red "O'chirish" button stands next to "Saqlash": a record that is open can be deleted from the record itself,
+   *  not only from the small trash icon of the list. The caller asks for the confirmation. */
+  onDelete?: () => void;
+  deleteLabel?: string;
 }
 
 /** The save bar stuck to the bottom of the screen: a long form never hides "Saqlash" below the fold, and the bar says
  *  whether the editor still has unsaved work. Sits inside the page's padding, so it spans the full content width. */
-export default function FormActionBar({ backTo, saving, dirty, savedAt, saveLabel = "Saqlash", children }: Props) {
+export default function FormActionBar({ backTo, saving, dirty, savedAt, saveLabel = "Saqlash", children, onDelete, deleteLabel = "O'chirish" }: Props) {
   return (
     <div className="sticky bottom-0 z-20 -mx-4 mt-6 border-t border-background-200 bg-background-50/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
       <div className="mx-auto flex max-w-6xl items-center gap-3">
@@ -43,6 +47,18 @@ export default function FormActionBar({ backTo, saving, dirty, savedAt, saveLabe
         </div>
 
         {children}
+
+        {onDelete && (
+          <button
+            type="button"
+            onClick={onDelete}
+            disabled={saving}
+            className="flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-red-200 px-4 text-sm font-medium text-red-700 hover:bg-red-50 disabled:opacity-60"
+          >
+            <i className="ri-delete-bin-line" aria-hidden="true" />
+            <span className="hidden sm:inline">{deleteLabel}</span>
+          </button>
+        )}
 
         <button
           type="submit"

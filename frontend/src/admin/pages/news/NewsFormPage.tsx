@@ -135,6 +135,23 @@ export default function NewsFormPage() {
     }
   }
 
+  async function onDelete() {
+    const ok = await confirm({
+      title: `«${form.title_uz || "Yangilik"}» o'chirilsinmi?`,
+      message: "Yangilik saytdan butunlay o'chadi va uni qaytarib bo'lmaydi. Vaqtincha yashirmoqchi bo'lsangiz, o'chirmang: «Holat» ni «Qoralama» qiling. Tanlov tugagan bo'lsa, kategoriyani «Tanlovlar arxivi» qiling.",
+      confirmLabel: "Ha, o'chirish",
+      danger: true,
+    });
+    if (!ok) return;
+    try {
+      await postsApi.remove(Number(id));
+      toast.success("Yangilik o'chirildi.");
+      navigate("/admin/news");
+    } catch (err) {
+      toast.error(adminErrorMessage(err, "O'chirib bo'lmadi."));
+    }
+  }
+
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!form.title_uz?.trim()) {
@@ -326,6 +343,11 @@ export default function NewsFormPage() {
                     <option key={c.id} value={c.id}>{c.title_uz}</option>
                   ))}
                 </select>
+                {categories.find((c) => c.id === form.category_id)?.slug === "tanlovlar" && (
+                  <p className="mt-1.5 text-xs text-foreground-500">
+                    Tanlov tugagach, o'chirmang: kategoriyani «Tanlovlar arxivi» qiling. Ariza qabuli yopiladi, yangilik arxivda qoladi.
+                  </p>
+                )}
               </div>
 
               <div>
@@ -355,7 +377,7 @@ export default function NewsFormPage() {
           </div>
         </div>
 
-        <FormActionBar backTo="/admin/news" saving={saving} dirty={dirty} savedAt={savedAt} />
+        <FormActionBar backTo="/admin/news" saving={saving} dirty={dirty} savedAt={savedAt} onDelete={isNew ? undefined : onDelete} />
       </form>
     </div>
   );

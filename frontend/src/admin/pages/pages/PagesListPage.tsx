@@ -49,6 +49,15 @@ export default function PagesListPage() {
           { key: "slug", label: "Manzil (slug)" },
           { key: "korish", label: "Ko'rishlar" },
           {
+            key: "site",
+            label: "Saytda",
+            render: (item) => !item.slug ? <span className="text-foreground-400">—</span> : (
+              <a href={`/blog/0/${item.slug}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 whitespace-nowrap text-sm text-primary-700 hover:underline">
+                <i className="ri-external-link-line" aria-hidden="true" /> Ochish
+              </a>
+            ),
+          },
+          {
             key: "status",
             label: "Holat",
             render: (item) => (

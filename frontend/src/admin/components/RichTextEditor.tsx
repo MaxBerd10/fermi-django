@@ -71,21 +71,26 @@ interface ToolbarButtonProps {
   onClick: () => void;
   title: string;
   icon: string;
+  /** A word next to the icon. The buttons that INSERT something (picture, file, table, video, map) carry one: an icon alone, with a
+   * tooltip that only appears on hover (never on a phone), left people hunting for "where do I attach a PDF". */
+  label?: string;
 }
 
-function ToolbarButton({ active, disabled, onClick, title, icon }: ToolbarButtonProps) {
+function ToolbarButton({ active, disabled, onClick, title, icon, label }: ToolbarButtonProps) {
   return (
     <button
       type="button"
       title={title}
+      aria-label={label ? `${label}: ${title}` : title}
       disabled={disabled}
       onMouseDown={(e) => e.preventDefault()}
       onClick={onClick}
-      className={`w-8 h-8 flex items-center justify-center rounded-md text-base cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
-        active ? "bg-primary-500 text-background-50" : "text-foreground-600 hover:bg-background-200"
+      className={`${label ? "h-8 gap-1.5 px-2.5 text-xs font-semibold" : "w-8 h-8 text-base"} flex items-center justify-center rounded-md cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
+        active ? "bg-primary-500 text-background-50" : label ? "text-primary-800 bg-primary-50 hover:bg-primary-100" : "text-foreground-600 hover:bg-background-200"
       }`}
     >
-      <i className={icon} />
+      <i className={`${icon} ${label ? "text-base" : ""}`} />
+      {label}
     </button>
   );
 }
@@ -392,11 +397,22 @@ export default function RichTextEditor({ label, value, onChange, allowFiles = fa
                 </>
               )}
               <span className="w-px h-5 bg-background-300 mx-1" />
-              <ToolbarButton title="Rasm (yuklash)" icon={uploading ? "ri-loader-4-line animate-spin" : "ri-image-add-line"} onClick={() => fileInputRef.current?.click()} />
-              <ToolbarButton title="Rasm (kutubxonadan)" icon="ri-folder-image-line" onClick={() => setLibraryOpen(true)} />
+              <ToolbarButton label="Rasm" title="Kompyuterdan rasm yuklash" icon={uploading ? "ri-loader-4-line animate-spin" : "ri-image-add-line"} onClick={() => fileInputRef.current?.click()} />
+              <ToolbarButton label="Kutubxona" title="Oldin yuklangan rasmni tanlash" icon="ri-folder-image-line" onClick={() => setLibraryOpen(true)} />
+              {editor.isActive("image") && (
+                <button
+                  type="button"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => editor.chain().focus().deleteSelection().run()}
+                  className="flex h-8 cursor-pointer items-center gap-1.5 rounded-md border border-red-200 bg-red-50 px-2.5 text-xs font-semibold text-red-700 hover:bg-red-100"
+                >
+                  <i className="ri-delete-bin-line text-base" aria-hidden="true" /> Rasmni o'chirish
+                </button>
+              )}
               {(allowFiles || rawHtml) && (
                 <ToolbarButton
-                  title={allowFiles ? "Fayl qo'shish (PDF, Word, Excel...)" : "Fayl qo'shish (havola bo'lib qo'shiladi)"}
+                  label="Fayl / PDF"
+                  title={allowFiles ? "PDF, Word yoki Excel faylni biriktirish (sahifada tayyor karta bo'lib chiqadi)" : "Fayl qo'shish (havola bo'lib qo'shiladi)"}
                   icon={uploading ? "ri-loader-4-line animate-spin" : "ri-file-upload-line"}
                   onClick={() => documentInputRef.current?.click()}
                 />
@@ -414,9 +430,9 @@ export default function RichTextEditor({ label, value, onChange, allowFiles = fa
               {allowBlocks && (
                 <>
                   <span className="w-px h-5 bg-background-300 mx-1" />
-                  <ToolbarButton title="Jadval qo'shish" icon="ri-table-line" onClick={() => setBlockForm({ mode: "new", blockType: "table", initial: emptyTable() })} />
-                  <ToolbarButton title="YouTube video qo'shish" icon="ri-youtube-line" onClick={() => setBlockForm({ mode: "new", blockType: "embed", initial: emptyEmbed("youtube") })} />
-                  <ToolbarButton title="Xarita qo'shish" icon="ri-map-pin-line" onClick={() => setBlockForm({ mode: "new", blockType: "embed", initial: emptyEmbed("map") })} />
+                  <ToolbarButton label="Jadval" title="Jadval qo'shish" icon="ri-table-line" onClick={() => setBlockForm({ mode: "new", blockType: "table", initial: emptyTable() })} />
+                  <ToolbarButton label="Video" title="YouTube video qo'shish" icon="ri-youtube-line" onClick={() => setBlockForm({ mode: "new", blockType: "embed", initial: emptyEmbed("youtube") })} />
+                  <ToolbarButton label="Xarita" title="Xarita qo'shish" icon="ri-map-pin-line" onClick={() => setBlockForm({ mode: "new", blockType: "embed", initial: emptyEmbed("map") })} />
                   {cursor?.editableChip !== null && cursor?.editableChip !== undefined && (
                     <button
                       type="button"
