@@ -1,5 +1,8 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { mediaUrl } from "./admin";
+
+// admin.ts pulls in the API client, which pulls in i18n, which touches `document` (this suite runs in plain node): mediaUrl needs neither.
+vi.mock("./client", () => ({ apiClient: {} }));
 
 describe("mediaUrl", () => {
   it("serves an uploaded file from /media/", () => {

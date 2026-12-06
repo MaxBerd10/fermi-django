@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
-import { adminResource } from "@/api/admin";
+import { adminResource, translateTexts, type TranslationLang } from "@/api/admin";
 import type { AdminPage } from "@/admin/types";
 import FormActionBar from "@/admin/components/FormActionBar";
 import LangTabs, { type Lang } from "@/admin/components/LangTabs";
@@ -13,8 +13,10 @@ import { nowLabel, useUnsavedGuard } from "@/admin/components/useUnsavedGuard";
 import { ApiError } from "@/types/api";
 import type { PageLayout } from "@/types/content";
 import { adminErrorMessage } from "@/admin/hooks/useAdminList";
+import { isBlankHtml, withoutChips } from "@/admin/lib/translateHtml";
 
 const pagesApi = adminResource<AdminPage>("pages");
+const TARGET_LANGS = ["ru", "en"] as const;
 
 const EMPTY: Partial<AdminPage> = {
   title_uz: "",
@@ -59,6 +61,7 @@ export default function PagesFormPage() {
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
   const [lang, setLang] = useState<Lang>("uz");
   const [savedAt, setSavedAt] = useState<string | null>(null);
+  const [translating, setTranslating] = useState(false);
 
   const dirty = JSON.stringify(form) !== initial;
   useUnsavedGuard(dirty);
@@ -79,6 +82,43 @@ export default function PagesFormPage() {
 
   function set<K extends keyof AdminPage>(key: K, value: AdminPage[K]) {
     setForm((f) => ({ ...f, [key]: value }));
+  }
+
+  /** Fills the ru and en title + text from the Uzbek ones. A draft: the editor reads it and corrects it before saving. */
+  async function onTranslateClick() {
+    const hasExisting = TARGET_LANGS.some((l) => form[`title_${l}`]?.trim() || !isBlankHtml(form[`content_${l}`]));
+    if (
+      hasExisting &&
+      !(await confirm({
+        title: "Mavjud RU va EN matnlar almashtirilsinmi?",
+        message: "RU va EN maydonlaridagi yozilgan matn UZ matnining yangi tarjimasi bilan almashtiriladi. Jadval, PDF va boshqa maxsus bloklar o'zgarmaydi.",
+        confirmLabel: "Ha, tarjima qilish",
+      }))
+    )
+      return;
+    setTranslating(true);
+    setError("");
+    try {
+      const result = await translateTexts(
+        { title: form.title_uz ?? "", content: isBlankHtml(form.content_uz) ? "" : withoutChips(form.content_uz ?? "") },
+        [...TARGET_LANGS] as TranslationLang[],
+      );
+      setForm((f) => {
+        const next = { ...f };
+        for (const l of TARGET_LANGS) {
+          const t = result[l];
+          if (!t) continue;
+          next[`title_${l}`] = t.title;
+          next[`content_${l}`] = t.content;
+        }
+        return next;
+      });
+      toast.info("RU va EN tarjimalari to'ldirildi — saqlashdan oldin tekshirib chiqing.");
+    } catch {
+      toast.error("Tarjima qilib bo'lmadi. Internet aloqasini tekshirib, qayta urinib ko'ring.");
+    } finally {
+      setTranslating(false);
+    }
   }
 
   async function onDelete() {
@@ -194,8 +234,21 @@ export default function PagesFormPage() {
           <p className="mt-1.5 text-xs text-foreground-500">Matn va rasmlar bir xil qoladi, faqat saytda joylashuvi o'zgaradi. Ko'pchilik sahifalar uchun «Oddiy sahifa» to'g'ri.</p>
         </div>
         <section className="rounded-xl border border-background-200 bg-background-50 p-4 sm:p-5">
-          <div className="mb-4">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <LangTabs value={lang} onChange={setLang} filled={filled} invalid={invalid} />
+            {form.raw_editing ? null : lang === "uz" ? (
+              <button
+                type="button"
+                onClick={onTranslateClick}
+                disabled={translating || (!form.title_uz?.trim() && isBlankHtml(form.content_uz))}
+                className="flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-primary-300 px-3 text-sm font-medium text-primary-700 hover:bg-primary-50 disabled:opacity-50"
+              >
+                <i className={`flex h-4 w-4 items-center justify-center ${translating ? "ri-loader-4-line animate-spin" : "ri-translate-2"}`} aria-hidden="true" />
+                {translating ? "Tarjima qilinmoqda..." : "RU va EN ga tarjima qilish"}
+              </button>
+            ) : (
+              <span className="text-xs text-foreground-500">UZ matnidan tarjima qilish uchun UZ tabidagi tarjima tugmasini bosing</span>
+            )}
           </div>
 
           <details className="mb-4 rounded-lg bg-background-100 px-3 py-2 text-xs text-foreground-600">
