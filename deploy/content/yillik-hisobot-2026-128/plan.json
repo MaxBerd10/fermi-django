@@ -1,0 +1,166 @@
+[
+ {
+  "slug": "institut-missiyasi-va-kelajak-tasavvuri",
+  "order": 2,
+  "lang": "uz",
+  "field": "text",
+  "old": "Farg‘ona jamoat salomatligi tibbiyot institutining missiyasi — dalillarga asoslangan ta’lim, ilmiy tadqiqot va klinik amaliyot uyg‘unligi orqali yuqori malakali tibbiyot mutaxassislarini tayyorlash, kasalliklar profilaktikasini rivojlantirish va aholi salomatligini mustahkamlash.",
+  "new": "Fargʻona jamoat salomatligi tibbiyot institutining missiyasi — dalillarga asoslangan taʻlim, ilmiy tadqiqot va klinik amaliyot uygʻunligi orqali yuqori malakali tibbiyot mutaxassislarini tayyorlash, kasalliklar profilaktikasini rivojlantirish va aholi salomatligini mustahkamlash."
+ },
+ {
+  "slug": "news-oilada-uy-yumushlari-va-masuliyat",
+  "order": 1,
+  "lang": "uz",
+  "field": "text",
+  "old": "Bu savol bilan ko‘chadagi insonlarga murojaat qildik. Ularning fikricha, oilada erkakning uy yumushlarida ishtirok etishi va farzandlar tarbiyasida mas’uliyatni bo‘lishishi tabiiy holat.",
+  "new": "Bu savol bilan koʻchadagi insonlarga murojaat qildik. Ularning fikricha, oilada erkakning uy yumushlarida ishtirok etishi va farzandlar tarbiyasida masʻuliyatni boʻlishishi tabiiy holat."
+ },
+ {
+  "slug": "news-oilada-uy-yumushlari-va-masuliyat",
+  "order": 2,
+  "lang": "uz",
+  "field": "text",
+  "old": "Aslida, bir-biriga ko‘maklashish, uy ishlari va oilaviy mas’uliyatni birgalikda bajarish oilaviy munosabatlarni mustahkamlaydi. Uy yumushlari faqat ayolning vazifasi degan qarashlardan voz kechish ham tenglik va zo‘ravonlikning oldini olish yo‘lidagi muhim qadamdir.",
+  "new": "Aslida, bir-biriga koʻmaklashish, uy ishlari va oilaviy masʻuliyatni birgalikda bajarish oilaviy munosabatlarni mustahkamlaydi. Uy yumushlari faqat ayolning vazifasi degan qarashlardan voz kechish ham tenglik va zoʻravonlikning oldini olish yoʻlidagi muhim qadamdir."
+ },
+ {
+  "slug": "news-oilada-uy-yumushlari-va-masuliyat",
+  "order": 4,
+  "lang": "uz",
+  "field": "text",
+  "old": "Mazkur videomaterial “Zo‘ravonlikka qarshi 16 kunlik faol harakat” xalqaro kampaniyasi doirasida O‘zbekiston Respublikasi Prezidenti huzuridagi Ijtimoiy himoya milliy agentligi, BMT Aholishunoslik jamg‘armasi (UNFPA) hamda Jahon bankining moliyaviy ko‘magida INSON loyihasi doirasida amalga oshirilayotgan qo‘shma kampaniya doirasida tayyorlandi.",
+  "new": "Mazkur videomaterial “Zoʻravonlikka qarshi 16 kunlik faol harakat” xalqaro kampaniyasi doirasida Oʻzbekiston Respublikasi Prezidenti huzuridagi Ijtimoiy himoya milliy agentligi, BMT Aholishunoslik jamgʻarmasi (UNFPA) hamda Jahon bankining moliyaviy koʻmagida INSON loyihasi doirasida amalga oshirilayotgan qoʻshma kampaniya doirasida tayyorlandi."
+ },
+ {
+  "slug": "news-oilada-uy-yumushlari-va-masuliyat",
+  "order": 5,
+  "lang": "uz",
+  "field": "text",
+  "old": "Oilada tenglik — o‘zaro hurmat va ishonch asosidir!",
+  "new": "Oilada tenglik — oʻzaro hurmat va ishonch asosidir!"
+ },
+ {
+  "slug": "news-oilaviy-zoravonlikka-befarq-bolmaylik",
+  "order": 1,
+  "lang": "uz",
+  "field": "text",
+  "old": "Bu savol bilan ko‘chada turli yoshdagi insonlarga murojaat qildik. Ularning javoblari qanday bo‘ldi? Jamiyatimizda oilaviy zo‘ravonlikka munosabat qanday?",
+  "new": "Bu savol bilan koʻchada turli yoshdagi insonlarga murojaat qildik. Ularning javoblari qanday boʻldi? Jamiyatimizda oilaviy zoʻravonlikka munosabat qanday?"
+ },
+ {
+  "slug": "news-oilaviy-zoravonlikka-befarq-bolmaylik",
+  "order": 2,
+  "lang": "uz",
+  "field": "text",
+  "old": "Javoblarni videoda tomosha qiling va o‘z fikringizni izohlarda bildiring.",
+  "new": "Javoblarni videoda tomosha qiling va oʻz fikringizni izohlarda bildiring."
+ },
+ {
+  "slug": "news-oilaviy-zoravonlikka-befarq-bolmaylik",
+  "order": 3,
+  "lang": "uz",
+  "field": "text",
+  "old": "Unutmang, sog‘lom oilaviy munosabatlar qo‘rquv va bosimga emas, mehr, o‘zaro hurmat hamda ishonchga asoslanadi.",
+  "new": "Unutmang, sogʻlom oilaviy munosabatlar qoʻrquv va bosimga emas, mehr, oʻzaro hurmat hamda ishonchga asoslanadi."
+ },
+ {
+  "slug": "news-oilaviy-zoravonlikka-befarq-bolmaylik",
+  "order": 4,
+  "lang": "uz",
+  "field": "text",
+  "old": "Zo‘ravonlikni oqlamang. Befarq bo‘lmang. Sukut saqlamang.",
+  "new": "Zoʻravonlikni oqlamang. Befarq boʻlmang. Sukut saqlamang."
+ },
+ {
+  "slug": "news-talabalar-uchun-bepul-kiberxavfsizlik-kurslari",
+  "order": 0,
+  "lang": "uz",
+  "field": "text",
+  "old": "Talabalar kiberxavfsizlik va maʼlumotlarni himoya qilish bo‘yicha bepul onlayn kurslar va videodarslardan foydalanishlari mumkin. Quyidagi platformalar Taʼlim va ilm-fan vazirligining 2026-yil 24-noyabrdagi 02-3020-son xatida tavsiya etilgan.",
+  "new": "Talabalar kiberxavfsizlik va maʻlumotlarni himoya qilish boʻyicha bepul onlayn kurslar va videodarslardan foydalanishlari mumkin. Quyidagi platformalar Taʻlim va ilm-fan vazirligining 2026-yil 24-noyabrdagi 02-3020-son xatida tavsiya etilgan."
+ },
+ {
+  "slug": "news-talabalar-uchun-bepul-kiberxavfsizlik-kurslari",
+  "order": 1,
+  "lang": "uz",
+  "field": "text",
+  "old": "Bepul taʼlim resurslari",
+  "new": "Bepul taʻlim resurslari"
+ },
+ {
+  "slug": "news-talabalar-uchun-bepul-kiberxavfsizlik-kurslari",
+  "order": 2,
+  "lang": "uz",
+  "field": "text",
+  "old": "[aileaders.uz](https://aileaders.uz/) — vazirlik xatida kiberxavfsizlik va maʼlumotlarni himoya qilish bo‘yicha 30 ta bepul onlayn kurs ko‘rsatilgan.",
+  "new": "[aileaders.uz](https://aileaders.uz/) — vazirlik xatida kiberxavfsizlik va maʻlumotlarni himoya qilish boʻyicha 30 ta bepul onlayn kurs koʻrsatilgan."
+ },
+ {
+  "slug": "news-talabalar-uchun-bepul-kiberxavfsizlik-kurslari",
+  "order": 3,
+  "lang": "uz",
+  "field": "text",
+  "old": "[it-istedod.uz](https://it-istedod.uz/) — portalning «Video resurslar» bo‘limida kiberxavfsizlikka oid 20 ta ochiq videodars borligi xatda qayd etilgan.",
+  "new": "[it-istedod.uz](https://it-istedod.uz/) — portalning «Video resurslar» boʻlimida kiberxavfsizlikka oid 20 ta ochiq videodars borligi xatda qayd etilgan."
+ },
+ {
+  "slug": "news-talabalar-uchun-bepul-kiberxavfsizlik-kurslari",
+  "order": 5,
+  "lang": "uz",
+  "field": "text",
+  "old": "Vazirlik xatida 14 yoshdan 30 yoshgacha bo‘lgan fuqarolar xalqaro IT-sertifikat olish va tegishli kurslarda o‘qish xarajatlarini belgilangan tartibda qoplash uchun murojaat qilishi mumkinligi qayd etilgan.",
+  "new": "Vazirlik xatida 14 yoshdan 30 yoshgacha boʻlgan fuqarolar xalqaro IT-sertifikat olish va tegishli kurslarda oʻqish xarajatlarini belgilangan tartibda qoplash uchun murojaat qilishi mumkinligi qayd etilgan."
+ },
+ {
+  "slug": "ssv-korrupsiyaga-qarshi-kurashish-siyosati",
+  "order": 17,
+  "lang": "uz",
+  "field": "caption",
+  "old": "11.2-ilova: Davlat xaridlariga tanlov eʼlon qilish bosqichida korrupsiyaga oid huquqbuzarliklar va xatarlarning asosiy usullariga misollar (chek-list)",
+  "new": "11.2-ilova: Davlat xaridlariga tanlov eʻlon qilish bosqichida korrupsiyaga oid huquqbuzarliklar va xatarlarning asosiy usullariga misollar (chek-list)"
+ },
+ {
+  "model": "news.NewsPost",
+  "pk": 1781,
+  "field": "excerpt_uz",
+  "old": "Bu savol bilan ko‘chadagi insonlarga murojaat qildik. Ularning fikricha, oilada erkakning uy yumushlarida ishtirok etishi va farzandlar tarbiyasida mas’uliyatni bo‘lishishi tabiiy holat.",
+  "new": "Bu savol bilan koʻchadagi insonlarga murojaat qildik. Ularning fikricha, oilada erkakning uy yumushlarida ishtirok etishi va farzandlar tarbiyasida masʻuliyatni boʻlishishi tabiiy holat."
+ },
+ {
+  "model": "news.NewsPost",
+  "pk": 1780,
+  "field": "title_uz",
+  "old": "“Oilani saqlab qolish uchun zo‘ravonlikka chidash kerak” — siz ham shunday fikrdamisiz?",
+  "new": "“Oilani saqlab qolish uchun zoʻravonlikka chidash kerak” — siz ham shunday fikrdamisiz?"
+ },
+ {
+  "model": "news.NewsPost",
+  "pk": 1780,
+  "field": "excerpt_uz",
+  "old": "Bu savol bilan ko‘chada turli yoshdagi insonlarga murojaat qildik. Ularning javoblari qanday bo‘ldi? Jamiyatimizda oilaviy zo‘ravonlikka munosabat qanday?",
+  "new": "Bu savol bilan koʻchada turli yoshdagi insonlarga murojaat qildik. Ularning javoblari qanday boʻldi? Jamiyatimizda oilaviy zoʻravonlikka munosabat qanday?"
+ },
+ {
+  "model": "news.NewsPost",
+  "pk": 1779,
+  "field": "excerpt_uz",
+  "old": "Talabalar kiberxavfsizlik va maʼlumotlarni himoya qilish bo‘yicha bepul onlayn kurslar va videodarslardan foydalanishlari mumkin. Quyidagi platformalar Taʼlim va ilm-fan vazirligining 2026-yil 24-noyabrdagi 02-3020-son xatida tavsiya etilgan.",
+  "new": "Talabalar kiberxavfsizlik va maʻlumotlarni himoya qilish boʻyicha bepul onlayn kurslar va videodarslardan foydalanishlari mumkin. Quyidagi platformalar Taʻlim va ilm-fan vazirligining 2026-yil 24-noyabrdagi 02-3020-son xatida tavsiya etilgan."
+ },
+ {
+  "slug": "institut-missiyasi-va-kelajak-tasavvuri",
+  "order": 2,
+  "lang": "en",
+  "field": "text",
+  "old": "The mission of the Ferghana Medical Institute of Public Health is to train highly qualified medical professionals by integrating evidence-based education, scientific research, and clinical practice, and to advance disease prevention and improve public health.",
+  "new": "The mission of the Fergana Medical Institute of Public Health is to train highly qualified medical professionals by integrating evidence-based education, scientific research, and clinical practice, and to advance disease prevention and improve public health."
+ },
+ {
+  "slug": "institut-missiyasi-va-kelajak-tasavvuri",
+  "order": 7,
+  "lang": "en",
+  "field": "text",
+  "old": "Ferghana Medical Institute of Public Health is an innovative center of public health and clinical medicine, constantly developing based on the principles of the academic health care system and science, inspired by a common mission and sharing common values, uniting the chain of production and transfer of knowledge into practice.",
+  "new": "Fergana Medical Institute of Public Health is an innovative center of public health and clinical medicine, constantly developing based on the principles of the academic health care system and science, inspired by a common mission and sharing common values, uniting the chain of production and transfer of knowledge into practice."
+ }
+]
