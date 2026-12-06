@@ -103,8 +103,8 @@ export default function MediaLibraryModal({ onSelect, onClose }: Props) {
                       <i className="ri-file-line text-2xl text-foreground-400" />
                     </div>
                   )}
-                  <span className="text-[11px] text-foreground-600 truncate w-full text-center">{file.name}</span>
-                  <span className="text-[10px] text-foreground-400">{formatSize(file.size)}</span>
+                  <span className="text-xs text-foreground-600 truncate w-full text-center">{file.name}</span>
+                  <span className="text-xs text-foreground-400">{formatSize(file.size)}</span>
                 </button>
               ))}
 

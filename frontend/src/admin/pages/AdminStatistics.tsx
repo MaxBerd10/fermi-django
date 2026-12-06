@@ -239,8 +239,9 @@ export default function AdminStatistics() {
           </div>
           <div className="flex flex-wrap items-center gap-3 lg:justify-end">
             <div className="inline-flex items-center gap-2">
-              <div className="inline-flex rounded-xl border border-white/15 bg-white/10 p-1">{([7, 30] as Range[]).map((value) => <button key={value} onClick={() => setRange(value)} className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${range === value ? "bg-white text-primary-800 shadow-sm" : "text-white/70 hover:text-white"}`}>{value} kun</button>)}</div>
+              <div className="inline-flex rounded-xl border border-white/15 bg-white/10 p-1">{([7, 30] as Range[]).map((value) => <button key={value} onClick={() => setRange(value)} className={`rounded-lg px-3 py-2 text-xs font-semibold transition-colors ${range === value ? "bg-white text-primary-800 shadow-sm" : "text-white/70 hover:text-white"}`}>{value} kun</button>)}</div>
               <select
+                aria-label="Oyni tanlash"
                 value={range === "month" ? selectedMonth : ""}
                 onChange={(e) => { setSelectedMonth(e.target.value); setRange("month"); }}
                 className={`rounded-xl border border-white/15 px-3 py-2 text-xs font-semibold outline-none transition-colors ${range === "month" ? "bg-white text-primary-800" : "bg-white/10 text-white/70"}`}
@@ -342,7 +343,7 @@ export default function AdminStatistics() {
 
           <div className="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-3">
             <SectionCard title="Eng ko'p ko'rilgan sahifalar" subtitle="Barcha vaqt bo'yicha">
-              {data.topPages.length === 0 ? <EmptyBreakdown icon="ri-file-list-3-line" text="Hali sahifa ko'rishlari yig'ilmagan." /> : <div className="space-y-4">{data.topPages.slice(0, 5).map((page, index) => { const share = topPageTotal ? Math.round((page.count / topPageTotal) * 100) : 0; return <div key={page.path} className="flex items-center gap-3"><div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-xs font-bold text-primary-700">{index + 1}</div><div className="min-w-0 flex-1"><div className="truncate text-sm font-semibold text-foreground-900" title={page.path}>{page.path === "/" ? "Bosh sahifa" : page.path}</div><div className="mt-1 text-xs text-foreground-500">Jami ko'rishlarning {share}% i</div></div><div className="text-right"><div className="text-sm font-bold tabular-nums text-foreground-950">{NUMBER.format(page.count)}</div><div className="text-[11px] text-foreground-400">tashrif</div></div></div>; })}</div>}
+              {data.topPages.length === 0 ? <EmptyBreakdown icon="ri-file-list-3-line" text="Hali sahifa ko'rishlari yig'ilmagan." /> : <div className="space-y-4">{data.topPages.slice(0, 5).map((page, index) => { const share = topPageTotal ? Math.round((page.count / topPageTotal) * 100) : 0; return <div key={page.path} className="flex items-center gap-3"><div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-xs font-bold text-primary-700">{index + 1}</div><div className="min-w-0 flex-1"><div className="truncate text-sm font-semibold text-foreground-900" title={page.path}>{page.path === "/" ? "Bosh sahifa" : page.path}</div><div className="mt-1 text-xs text-foreground-500">Jami ko'rishlarning {share}% i</div></div><div className="text-right"><div className="text-sm font-bold tabular-nums text-foreground-950">{NUMBER.format(page.count)}</div><div className="text-xs text-foreground-400">tashrif</div></div></div>; })}</div>}
             </SectionCard>
 
             <SectionCard title="Kirish manbalari" subtitle="Yig'ish yoqilgandan keyingi umumiy ma'lumot">

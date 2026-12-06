@@ -107,7 +107,7 @@ function TableForm({ data, lang, onChange }: { data: TableData; lang: Lang; onCh
                 <th key={column} className="min-w-[6.5rem] border border-background-300 p-1 align-top">
                   <input aria-label={`Ustun ${column + 1} sarlavhasi`} className={`${FIELD} font-semibold`} placeholder="Sarlavha" value={header} onChange={(e) => onChange(setHeader(data, lang, column, e.target.value))} />
                   {table.headers.length > 1 && (
-                    <button type="button" title="Ustunni olib tashlash" onClick={() => onChange(removeColumn(data, column))} className="mt-1 w-full text-[11px] text-red-600 cursor-pointer hover:underline"><i className="ri-close-line" /> ustun</button>
+                    <button type="button" title="Ustunni olib tashlash" onClick={() => onChange(removeColumn(data, column))} className="mt-1 w-full text-xs text-red-600 cursor-pointer hover:underline"><i className="ri-close-line" /> ustun</button>
                   )}
                 </th>
               ))}
@@ -300,7 +300,7 @@ function GalleryFormView({ data, lang, onChange }: { data: GalleryForm; lang: La
           <li key={`${picture.image_id ?? picture.path}-${index}`} className="rounded-md border border-background-300 bg-background-100 p-1.5">
             <div className="relative aspect-[4/3] overflow-hidden rounded bg-background-200">
               {picture.url && <img src={picture.url} alt="" className="h-full w-full object-cover" />}
-              <span className="absolute left-1 top-1 rounded bg-foreground-950/70 px-1.5 text-[11px] font-semibold text-background-50">{index + 1}</span>
+              <span className="absolute left-1 top-1 rounded bg-foreground-950/70 px-1.5 text-xs font-semibold text-background-50">{index + 1}</span>
             </div>
             <div className="mt-1 flex justify-between">
               <button type="button" title="Oldinga" aria-label={`${index + 1}-rasmni oldinga`} disabled={index === 0} onClick={() => onChange(movePicture(data, index, -1))} className="h-7 w-7 rounded text-foreground-700 hover:bg-background-200 disabled:opacity-30 cursor-pointer"><i className="ri-arrow-left-s-line" /></button>

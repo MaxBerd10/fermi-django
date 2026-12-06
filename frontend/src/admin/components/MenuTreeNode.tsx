@@ -72,7 +72,7 @@ export default function MenuTreeNode({
         onDragLeave={() => setHoverZone(null)}
         onDrop={handleDrop}
         style={{ paddingLeft: depth * 20 }}
-        className={`group flex items-center gap-1.5 py-1.5 pr-2 rounded-md cursor-grab select-none border-2 ${
+        className={`group flex items-center gap-1.5 py-0.5 pr-2 rounded-md cursor-grab select-none border-2 ${
           selectedId === node.id ? "bg-primary-50 border-primary-300" : "border-transparent hover:bg-background-100"
         } ${isDraggingSelf ? "opacity-40" : ""} ${
           hoverZone === "before" ? "border-t-primary-500" : ""
@@ -81,36 +81,43 @@ export default function MenuTreeNode({
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}
-          className={`w-5 h-5 flex items-center justify-center text-foreground-400 cursor-pointer ${!hasChildren && "invisible"}`}
+          aria-label={expanded ? "Ichkarisini yig'ish" : "Ichkarisini ochish"}
+          aria-expanded={expanded}
+          tabIndex={hasChildren ? 0 : -1}
+          className={`w-9 h-9 flex items-center justify-center text-foreground-400 cursor-pointer ${!hasChildren && "invisible"}`}
         >
-          <i className={expanded ? "ri-arrow-down-s-line" : "ri-arrow-right-s-line"} />
+          <i className={expanded ? "ri-arrow-down-s-line" : "ri-arrow-right-s-line"} aria-hidden="true" />
         </button>
 
-        <span
+        <button
+          type="button"
           onClick={() => onSelect(node)}
-          className={`flex-1 text-sm truncate cursor-pointer ${node.status === 1 && node.active === 1 && !node.disabled ? "text-foreground-800" : "text-foreground-400 italic"}`}
+          className={`flex-1 min-w-0 min-h-9 text-left text-sm truncate cursor-pointer ${node.status === 1 && node.active === 1 && !node.disabled ? "text-foreground-800" : "text-foreground-400 italic"}`}
         >
           {node.titleUz || <span className="text-foreground-300">(nomsiz)</span>}
-        </span>
+        </button>
 
-        <span className="text-[11px] text-foreground-400 font-mono">#{node.id}</span>
+        <span className="text-xs text-foreground-400 font-mono">#{node.id}</span>
 
-        <div className="hidden group-hover:flex items-center gap-1">
+        {/* always visible (a phone has no hover), a little fainter until the row is pointed at or focused */}
+        <div className="flex items-center gap-1 opacity-60 group-hover:opacity-100 focus-within:opacity-100">
           <button
             type="button"
             onClick={() => onAddChild(node)}
             title="Ichiga qo'shish"
-            className="w-6 h-6 flex items-center justify-center rounded text-foreground-500 hover:bg-background-200 hover:text-primary-600 cursor-pointer"
+            aria-label="Ichiga bo'lim qo'shish"
+            className="w-8 h-8 flex items-center justify-center rounded text-foreground-500 hover:bg-background-200 hover:text-primary-600 cursor-pointer"
           >
-            <i className="ri-add-line text-sm" />
+            <i className="ri-add-line text-base" aria-hidden="true" />
           </button>
           <button
             type="button"
             onClick={() => onDelete(node)}
             title="O'chirish"
-            className="w-6 h-6 flex items-center justify-center rounded text-foreground-500 hover:bg-red-50 hover:text-red-600 cursor-pointer"
+            aria-label="Bo'limni o'chirish"
+            className="w-8 h-8 flex items-center justify-center rounded text-foreground-500 hover:bg-red-50 hover:text-red-600 cursor-pointer"
           >
-            <i className="ri-delete-bin-line text-sm" />
+            <i className="ri-delete-bin-line text-base" aria-hidden="true" />
           </button>
         </div>
       </div>

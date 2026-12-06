@@ -84,8 +84,9 @@ export default function MenuNodeEditor({ node, parentId, onSave, onClose }: Prop
       <form onSubmit={onSubmit} className="space-y-3">
         {(["uz", "ru", "en"] as const).map((lang) => (
           <div key={lang}>
-            <label className="block text-xs font-semibold text-foreground-500 uppercase mb-1">Nomi ({lang})</label>
+            <label htmlFor={`menu-title-${lang}`} className="block text-xs font-semibold text-foreground-500 uppercase mb-1">Nomi ({lang})</label>
             <input
+              id={`menu-title-${lang}`}
               value={(form[`title_${lang}`] as string) ?? ""}
               onChange={(e) => set(`title_${lang}`, e.target.value)}
               className="w-full h-10 px-3 rounded-md border border-background-300 bg-background-50 text-sm focus:outline-none focus:border-primary-500"

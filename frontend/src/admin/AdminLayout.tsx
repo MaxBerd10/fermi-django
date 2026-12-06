@@ -54,7 +54,7 @@ function SidebarLink({ item, count, onNavigate }: { item: NavItem; count?: numbe
           <i className={`${item.icon} flex h-5 w-5 shrink-0 items-center justify-center text-base`} aria-hidden="true" />
           <span className="flex-1 truncate">{item.label}</span>
           {count ? (
-            <span className="min-w-5 rounded-full bg-secondary-500 px-1.5 text-center text-[11px] font-bold leading-5 text-primary-950">
+            <span className="min-w-5 rounded-full bg-secondary-500 px-1.5 text-center text-xs font-bold leading-5 text-primary-950">
               {count > 99 ? "99+" : count}
             </span>
           ) : null}
@@ -156,7 +156,7 @@ export default function AdminLayout() {
             <div className="flex h-8 w-8 items-center justify-center rounded-md bg-secondary-500 text-sm font-extrabold text-primary-950">F</div>
             <div className="leading-tight">
               <div className="font-heading text-sm font-bold">FJSTI Admin</div>
-              <div className="text-[11px] text-background-50/55">Boshqaruv paneli</div>
+              <div className="text-xs text-background-50/55">Boshqaruv paneli</div>
             </div>
             <button
               type="button"
@@ -183,7 +183,7 @@ export default function AdminLayout() {
                       type="button"
                       onClick={() => toggleGroup(group.id)}
                       aria-expanded={open}
-                      className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-left text-[11px] font-semibold uppercase tracking-wider text-background-50/55 transition-colors hover:text-background-50"
+                      className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-semibold uppercase tracking-wider text-background-50/55 transition-colors hover:text-background-50"
                     >
                       <span className="flex-1">{group.label}</span>
                       {!open && groupUnread > 0 && <span className="h-2 w-2 rounded-full bg-secondary-500" aria-label="Yangi murojaat bor" />}
@@ -220,7 +220,7 @@ export default function AdminLayout() {
               </div>
               <div className="min-w-0 flex-1 leading-tight">
                 <div className="truncate text-sm font-semibold">{user?.username}</div>
-                <div className="truncate text-[11px] text-background-50/55">{user?.email}</div>
+                <div className="truncate text-xs text-background-50/55">{user?.email}</div>
               </div>
               <button
                 type="button"
@@ -254,7 +254,7 @@ export default function AdminLayout() {
             >
               <i className="ri-search-line text-base" aria-hidden="true" />
               <span className="flex-1 truncate">Yangilik, sahifa yoki bo'lim qidirish...</span>
-              <kbd className="hidden rounded border border-background-300 bg-background-50 px-1.5 py-0.5 text-[11px] text-foreground-500 sm:block">Ctrl K</kbd>
+              <kbd className="hidden rounded border border-background-300 bg-background-50 px-1.5 py-0.5 text-xs text-foreground-500 sm:block">Ctrl K</kbd>
             </button>
 
             <div className="flex-1" />

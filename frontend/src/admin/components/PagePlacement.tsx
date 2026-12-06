@@ -164,7 +164,7 @@ export default function PagePlacement({ slug, title, titleRu, titleEn, justCreat
       <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-background-200/70 pt-3 text-xs text-foreground-500">
         <span>To'g'ridan-to'g'ri manzil:</span>
         <code className="rounded bg-background-200 px-1.5 py-0.5 text-foreground-700">fermi.uz{address}</code>
-        <a href={address} target="_blank" rel="noreferrer" className="font-medium text-primary-600 hover:underline">
+        <a href={address} target="_blank" rel="noreferrer" className="inline-flex min-h-9 items-center font-medium text-primary-600 hover:underline">
           Saytda ochish
         </a>
       </div>

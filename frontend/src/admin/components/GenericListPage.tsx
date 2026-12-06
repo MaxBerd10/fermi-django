@@ -35,6 +35,7 @@ function toColumn(col: ListColumn): Column<Item> {
     return {
       key: col.key,
       label: col.label,
+      visual: true,
       render: (item) => {
         const src = mediaUrl(item[col.key] as string | null | undefined);
         return src ? (

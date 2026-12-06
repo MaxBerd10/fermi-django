@@ -90,8 +90,9 @@ export default function UserFormPage() {
       <form onSubmit={onSubmit}>
         <div className="space-y-4 rounded-xl border border-background-200 bg-background-50 p-4 sm:p-5">
         <div>
-          <label className="block text-sm font-medium text-foreground-700 mb-1.5">Login *</label>
+          <label htmlFor="user-username" className="block text-sm font-medium text-foreground-700 mb-1.5">Login *</label>
           <input
+            id="user-username"
             value={form.username ?? ""}
             onChange={(e) => set("username", e.target.value)}
             required
@@ -101,8 +102,9 @@ export default function UserFormPage() {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-foreground-700 mb-1.5">Email *</label>
+          <label htmlFor="user-email" className="block text-sm font-medium text-foreground-700 mb-1.5">Email *</label>
           <input
+            id="user-email"
             type="email"
             value={form.email ?? ""}
             onChange={(e) => set("email", e.target.value)}
@@ -113,10 +115,11 @@ export default function UserFormPage() {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-foreground-700 mb-1.5">
+          <label htmlFor="user-password" className="block text-sm font-medium text-foreground-700 mb-1.5">
             {isNew ? "Parol *" : "Yangi parol (bo'sh qoldirsangiz o'zgarmaydi)"}
           </label>
           <input
+            id="user-password"
             type="text"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -128,8 +131,9 @@ export default function UserFormPage() {
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-foreground-700 mb-1.5">Holat</label>
+            <label htmlFor="user-status" className="block text-sm font-medium text-foreground-700 mb-1.5">Holat</label>
             <select
+              id="user-status"
               value={form.status ?? 10}
               onChange={(e) => set("status", Number(e.target.value))}
               className="w-full h-11 px-4 rounded-md border border-background-300 bg-background-50 text-sm focus:outline-none focus:border-primary-500"
@@ -140,8 +144,9 @@ export default function UserFormPage() {
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-foreground-700 mb-1.5">Rol</label>
+            <label htmlFor="user-role" className="block text-sm font-medium text-foreground-700 mb-1.5">Rol</label>
             <select
+              id="user-role"
               value={form.role ?? "user"}
               disabled={isSelf}
               onChange={(e) => set("role", e.target.value as "user" | "admin")}

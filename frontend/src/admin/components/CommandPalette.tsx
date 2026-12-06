@@ -118,14 +118,14 @@ export default function CommandPalette({ open, onClose }: Props) {
             className="h-14 flex-1 bg-transparent text-sm text-foreground-900 focus:outline-none placeholder:text-foreground-400"
           />
           {searching && <i className="ri-loader-4-line animate-spin text-foreground-400" aria-label="Qidirilmoqda" />}
-          <kbd className="hidden rounded border border-background-300 px-1.5 py-0.5 text-[11px] text-foreground-500 sm:block">Esc</kbd>
+          <kbd className="hidden rounded border border-background-300 px-1.5 py-0.5 text-xs text-foreground-500 sm:block">Esc</kbd>
         </div>
         <ul className="max-h-[55vh] overflow-y-auto p-2">
           {entries.length === 0 && <li className="px-3 py-6 text-center text-sm text-foreground-500">{searching ? "Qidirilmoqda..." : "Hech narsa topilmadi."}</li>}
           {entries.map((entry, i) => (
             <li key={entry.key}>
               {(i === 0 || entries[i - 1].group !== entry.group) && (
-                <div className="px-3 pb-1 pt-3 text-[11px] font-semibold uppercase tracking-wide text-foreground-400 first:pt-1">{GROUP_TITLES[entry.group]}</div>
+                <div className="px-3 pb-1 pt-3 text-xs font-semibold uppercase tracking-wide text-foreground-400 first:pt-1">{GROUP_TITLES[entry.group]}</div>
               )}
               <button
                 type="button"

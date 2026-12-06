@@ -162,10 +162,12 @@ export default function SiteTextsPage() {
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
+              aria-label="Matnlarni qidirish"
               placeholder="Matn yoki kalit bo'yicha qidirish..."
               className="h-10 px-4 rounded-md border border-background-300 bg-background-50 text-sm focus:outline-none focus:border-primary-500"
             />
             <select
+              aria-label="Bo'lim bo'yicha saralash"
               value={section}
               onChange={(e) => setSection(e.target.value)}
               className="h-10 px-3 rounded-md border border-background-300 bg-background-50 text-sm focus:outline-none focus:border-primary-500"
@@ -266,13 +268,13 @@ function TextRow({ textKey, defaults, override, open, onToggle, onSaved }: RowPr
     <div className={`rounded-lg border ${open ? "border-primary-400 bg-background-50" : "border-background-200 bg-background-50"}`}>
       <button type="button" onClick={onToggle} className="w-full text-left px-4 py-3 flex items-start gap-3 cursor-pointer" aria-expanded={open}>
         <div className="flex-1 min-w-0">
-          <p className="text-[11px] font-mono text-foreground-400 truncate">{textKey}</p>
+          <p className="text-xs font-mono text-foreground-400 truncate">{textKey}</p>
           <p className="text-sm text-foreground-900 whitespace-pre-wrap break-words line-clamp-2">
             {override?.text_uz || defaults.uz[textKey] || defaults.ru[textKey] || defaults.en[textKey]}
           </p>
         </div>
-        {moved && <span className="shrink-0 mt-0.5 px-2 py-0.5 rounded-full bg-background-200 text-foreground-700 text-[11px] font-semibold">Boshqa bo'limda</span>}
-        {override && !moved && <span className="shrink-0 mt-0.5 px-2 py-0.5 rounded-full bg-primary-100 text-primary-700 text-[11px] font-semibold">O'zgartirilgan</span>}
+        {moved && <span className="shrink-0 mt-0.5 px-2 py-0.5 rounded-full bg-background-200 text-foreground-700 text-xs font-semibold">Boshqa bo'limda</span>}
+        {override && !moved && <span className="shrink-0 mt-0.5 px-2 py-0.5 rounded-full bg-primary-100 text-primary-700 text-xs font-semibold">O'zgartirilgan</span>}
         <i className={`ri-arrow-down-s-line text-lg text-foreground-400 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden />
       </button>
 
@@ -298,7 +300,7 @@ function TextRow({ textKey, defaults, override, open, onToggle, onSaved }: RowPr
                 placeholder={defaults[lang][textKey] ?? ""}
                 className="w-full px-3 py-2 rounded-md border border-background-300 bg-background-50 text-sm focus:outline-none focus:border-primary-500"
               />
-              <p className="mt-1 text-[11px] text-foreground-500 whitespace-pre-wrap break-words">
+              <p className="mt-1 text-xs text-foreground-500 whitespace-pre-wrap break-words">
                 Asl matn: {defaults[lang][textKey] || "(yo'q)"}
                 {defaults[lang][textKey] && draft[lang] !== defaults[lang][textKey] && (
                   <button

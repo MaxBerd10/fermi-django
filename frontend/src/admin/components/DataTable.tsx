@@ -5,6 +5,8 @@ export interface Column<T> {
   key: string;
   label: string;
   render?: (item: T) => ReactNode;
+  /** A picture column: never the heading of a phone card (it has no words, so the card link would have no name). */
+  visual?: boolean;
 }
 
 interface DataTableProps<T extends { id: number }> {
@@ -65,7 +67,7 @@ export default function DataTable<T extends { id: number }>({
   }
 
   // On a phone the card's heading is the record's name, not its position number.
-  const primary = shown.find((col) => col.key !== "order") ?? shown[0];
+  const primary = shown.find((col) => col.key !== "order" && !col.visual) ?? shown.find((col) => col.key !== "order") ?? shown[0];
   const rest = shown.filter((col) => col !== primary);
 
   function onRowClick(e: React.MouseEvent, item: T) {
@@ -107,18 +109,20 @@ export default function DataTable<T extends { id: number }>({
                     <div className="flex items-center justify-end gap-1">
                       <Link
                         to={editPathFor(item)}
-                        className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-md text-foreground-500 hover:bg-background-200 hover:text-primary-600"
+                        className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-md text-foreground-500 hover:bg-background-200 hover:text-primary-600"
                         title="Tahrirlash"
+                        aria-label="Tahrirlash"
                       >
-                        <i className="ri-pencil-line" />
+                        <i className="ri-pencil-line" aria-hidden="true" />
                       </Link>
                       <button
                         type="button"
                         onClick={() => onDelete(item)}
-                        className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-md text-foreground-500 hover:bg-red-50 hover:text-red-600"
+                        className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-md text-foreground-500 hover:bg-red-50 hover:text-red-600"
                         title="O'chirish"
+                        aria-label="O'chirish"
                       >
-                        <i className="ri-delete-bin-line" />
+                        <i className="ri-delete-bin-line" aria-hidden="true" />
                       </button>
                     </div>
                   </td>

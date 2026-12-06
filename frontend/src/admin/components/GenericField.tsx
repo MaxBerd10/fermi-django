@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { adminResource } from "@/api/admin";
 import { getRegions, getDistricts, getQuarters } from "@/api/lookups";
 import type { Region, District, Quarter } from "@/types/content";
@@ -18,9 +18,10 @@ interface Props {
   lang?: Lang;
 }
 
-function TextInput({ value, onChange, required }: { value: string; onChange: (v: string) => void; required?: boolean }) {
+function TextInput({ id, value, onChange, required }: { id?: string; value: string; onChange: (v: string) => void; required?: boolean }) {
   return (
     <input
+      id={id}
       value={value ?? ""}
       onChange={(e) => onChange(e.target.value)}
       required={required}
@@ -32,6 +33,8 @@ function TextInput({ value, onChange, required }: { value: string; onChange: (v:
 const LANG_KEYS = ["uz", "ru", "en"] as const;
 
 export default function GenericField({ field, values, onChange, lang }: Props) {
+  // every label is tied to its input (a screen reader says what a box is for, and a click on the label focuses it)
+  const uid = useId();
   // With `lang` set (the form has UZ/RU/EN tabs) only that language is shown, full width; the other inputs stay in
   // the page (hidden) so the form still posts them and a missing required Uzbek value is still caught.
   if (field.kind === "lang-text") {
@@ -39,10 +42,11 @@ export default function GenericField({ field, values, onChange, lang }: Props) {
       <div className={lang ? "" : "grid grid-cols-1 sm:grid-cols-3 gap-3"}>
         {LANG_KEYS.map((l) => (
           <div key={l} data-lang={l} className={lang && lang !== l ? "hidden" : ""}>
-            <label className={lang ? "block text-sm font-medium text-foreground-700 mb-1.5" : "block text-xs font-semibold text-foreground-500 uppercase mb-1"}>
+            <label htmlFor={`${uid}-${l}`} className={lang ? "block text-sm font-medium text-foreground-700 mb-1.5" : "block text-xs font-semibold text-foreground-500 uppercase mb-1"}>
               {lang ? field.label : `${field.label} (${l})`} {l === "uz" && field.requiredUz && "*"}
             </label>
             <TextInput
+              id={`${uid}-${l}`}
               value={values[`${field.base}_${l}`] as string}
               onChange={(v) => onChange(`${field.base}_${l}`, v)}
               required={l === "uz" && field.requiredUz}
@@ -58,10 +62,11 @@ export default function GenericField({ field, values, onChange, lang }: Props) {
       <div className={lang ? "" : "grid grid-cols-1 sm:grid-cols-3 gap-3"}>
         {LANG_KEYS.map((l) => (
           <div key={l} data-lang={l} className={lang && lang !== l ? "hidden" : ""}>
-            <label className={lang ? "block text-sm font-medium text-foreground-700 mb-1.5" : "block text-xs font-semibold text-foreground-500 uppercase mb-1"}>
+            <label htmlFor={`${uid}-${l}`} className={lang ? "block text-sm font-medium text-foreground-700 mb-1.5" : "block text-xs font-semibold text-foreground-500 uppercase mb-1"}>
               {lang ? field.label : `${field.label} (${l})`} {l === "uz" && field.requiredUz && "*"}
             </label>
             <textarea
+              id={`${uid}-${l}`}
               value={(values[`${field.base}_${l}`] as string) ?? ""}
               onChange={(e) => onChange(`${field.base}_${l}`, e.target.value)}
               required={l === "uz" && field.requiredUz}
@@ -94,10 +99,10 @@ export default function GenericField({ field, values, onChange, lang }: Props) {
   if (field.kind === "text") {
     return (
       <div>
-        <label className="block text-sm font-medium text-foreground-700 mb-1.5">
+        <label htmlFor={uid} className="block text-sm font-medium text-foreground-700 mb-1.5">
           {field.label} {field.required && "*"}
         </label>
-        <TextInput value={values[field.key] as string} onChange={(v) => onChange(field.key, v)} required={field.required} />
+        <TextInput id={uid} value={values[field.key] as string} onChange={(v) => onChange(field.key, v)} required={field.required} />
       </div>
     );
   }
@@ -105,10 +110,11 @@ export default function GenericField({ field, values, onChange, lang }: Props) {
   if (field.kind === "textarea") {
     return (
       <div>
-        <label className="block text-sm font-medium text-foreground-700 mb-1.5">
+        <label htmlFor={uid} className="block text-sm font-medium text-foreground-700 mb-1.5">
           {field.label} {field.required && "*"}
         </label>
         <textarea
+          id={uid}
           value={(values[field.key] as string) ?? ""}
           onChange={(e) => onChange(field.key, e.target.value)}
           required={field.required}
@@ -130,10 +136,11 @@ export default function GenericField({ field, values, onChange, lang }: Props) {
   if (field.kind === "number") {
     return (
       <div>
-        <label className="block text-sm font-medium text-foreground-700 mb-1.5">
+        <label htmlFor={uid} className="block text-sm font-medium text-foreground-700 mb-1.5">
           {field.label} {field.required && "*"}
         </label>
         <input
+          id={uid}
           type="number"
           value={(values[field.key] as number) ?? ""}
           onChange={(e) => onChange(field.key, e.target.value === "" ? null : Number(e.target.value))}
@@ -161,10 +168,11 @@ export default function GenericField({ field, values, onChange, lang }: Props) {
   if (field.kind === "select") {
     return (
       <div>
-        <label className="block text-sm font-medium text-foreground-700 mb-1.5">
+        <label htmlFor={uid} className="block text-sm font-medium text-foreground-700 mb-1.5">
           {field.label} {field.required && "*"}
         </label>
         <select
+          id={uid}
           value={(values[field.key] as string | number) ?? ""}
           onChange={(e) => onChange(field.key, e.target.value)}
           required={field.required}
@@ -190,8 +198,9 @@ export default function GenericField({ field, values, onChange, lang }: Props) {
   if (field.kind === "date") {
     return (
       <div>
-        <label className="block text-sm font-medium text-foreground-700 mb-1.5">{field.label}</label>
+        <label htmlFor={uid} className="block text-sm font-medium text-foreground-700 mb-1.5">{field.label}</label>
         <input
+          id={uid}
           type="datetime-local"
           value={(values[field.key] as string)?.replace(" ", "T").slice(0, 16) ?? ""}
           onChange={(e) => onChange(field.key, e.target.value.replace("T", " ") + ":00")}
@@ -291,6 +300,7 @@ function GeoSelectsField({
             if (field.quarterKey) onChange(field.quarterKey, "");
           }}
           required={field.required}
+          aria-label="Viloyat"
           className="w-full h-11 px-4 rounded-md border border-background-300 bg-background-50 text-sm focus:outline-none focus:border-primary-500"
         >
           <option value="">Viloyat</option>
@@ -307,6 +317,7 @@ function GeoSelectsField({
           }}
           disabled={!regionId}
           required={field.required}
+          aria-label="Tuman"
           className="w-full h-11 px-4 rounded-md border border-background-300 bg-background-50 text-sm focus:outline-none focus:border-primary-500 disabled:opacity-60"
         >
           <option value="">Tuman</option>
@@ -321,6 +332,7 @@ function GeoSelectsField({
             onChange={(e) => onChange(field.quarterKey as string, e.target.value)}
             disabled={!districtId}
             required={field.required}
+            aria-label="Mahalla"
             className="w-full h-11 px-4 rounded-md border border-background-300 bg-background-50 text-sm focus:outline-none focus:border-primary-500 disabled:opacity-60"
           >
             <option value="">Mahalla</option>
@@ -352,12 +364,14 @@ function AsyncSelectField({
       .then((r) => setOptions(r.items.map((it) => ({ value: it.id, label: String(it[optionsLabelKey] ?? it.id) }))));
   }, [optionsLabelKey, optionsResource]);
 
+  const id = useId();
   return (
     <div>
-      <label className="block text-sm font-medium text-foreground-700 mb-1.5">
+      <label htmlFor={id} className="block text-sm font-medium text-foreground-700 mb-1.5">
         {field.label} {field.required && "*"}
       </label>
       <select
+        id={id}
         value={(values[field.key] as string | number) ?? ""}
         onChange={(e) => onChange(field.key, e.target.value)}
         required={field.required}

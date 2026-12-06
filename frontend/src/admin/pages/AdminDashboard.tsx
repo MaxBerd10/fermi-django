@@ -152,7 +152,7 @@ export default function AdminDashboard() {
                         <div className="mt-0.5 text-xs text-foreground-500">{formatDateTime(post.published_at)}</div>
                       </div>
                       {post.hidden ? (
-                        <span className="shrink-0 rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-800">Qoralama</span>
+                        <span className="shrink-0 rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-800">Qoralama</span>
                       ) : (
                         <span className="flex shrink-0 items-center gap-1 text-xs text-foreground-500">
                           <i className="ri-eye-line" aria-hidden="true" /> {NUMBER.format(post.views)}

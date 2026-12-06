@@ -15,7 +15,7 @@ export default function PageHeader({ title, back, subtitle, actions }: Props) {
     <div className="mb-5 flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
       <div className="min-w-0">
         {back && (
-          <Link to={back.to} className="mb-1 inline-flex items-center gap-1 text-xs font-medium text-foreground-500 hover:text-primary-600">
+          <Link to={back.to} className="-ml-1 mb-0.5 inline-flex min-h-9 items-center gap-1 px-1 text-sm font-medium text-foreground-500 hover:text-primary-600">
             <i className="ri-arrow-left-s-line" aria-hidden="true" /> {back.label}
           </Link>
         )}
