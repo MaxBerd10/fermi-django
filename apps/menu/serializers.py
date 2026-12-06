@@ -15,6 +15,7 @@ class MenuItemSerializer(serializers.ModelSerializer):
         return {"uz": obj.label_uz, "ru": obj.label_ru, "en": obj.label_en}
 
     def get_children(self, obj):
-        # obj.children is prefetched (see MenuItemViewSet) two levels deep —
-        # .all() below hits that cache rather than issuing a new query per node.
-        return MenuItemSerializer(obj.children.all(), many=True).data
+        # The viewset hands over the whole tree grouped by parent (one query); without it (another caller) ask the database.
+        children_of = self.context.get("children_of")
+        children = children_of.get(obj.pk, []) if children_of is not None else obj.children.all()
+        return MenuItemSerializer(children, many=True, context=self.context).data

@@ -47,8 +47,15 @@ class ContentBlockSerializer(serializers.ModelSerializer):
     def _resolve(self, model, serializer_class, object_id):
         if object_id is None:
             return None
+        # One read per distinct file per request: a block holds its file id in all three languages and a page often repeats a file,
+        # so asking the database every time was 3 x (blocks) queries. The serialized file is kept in the request's context.
+        cache = self.context.setdefault("_media_by_key", {})
+        key = (model.__name__, object_id)
+        if key in cache:
+            return cache[key]
         obj = model.objects.filter(pk=object_id).first()
         if not obj:
+            cache[key] = None
             return None
         # Without passing `context` through, FileField has no `request` to build
         # an absolute URL from and silently falls back to a bare "/media/..."
@@ -56,7 +63,8 @@ class ContentBlockSerializer(serializers.ModelSerializer):
         # declared as a serializer field DRF wires context into automatically)
         # is absolute, so a relative one here reads as a broken image/video/link
         # to any client that isn't already on the same origin as the API.
-        return serializer_class(obj, context=self.context).data
+        cache[key] = serializer_class(obj, context=self.context).data
+        return cache[key]
 
 
 class PageSerializer(serializers.ModelSerializer):
