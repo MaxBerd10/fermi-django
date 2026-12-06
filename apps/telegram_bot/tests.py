@@ -130,6 +130,22 @@ def test_the_same_update_is_run_once(bot):
     assert len(bot.texts_to(6)) == 1
 
 
+def test_with_the_cache_down_updates_are_still_answered(db, bot):
+    # Redis down: django-redis ignores the error (config/settings.py) and gives None, which must not read as "this update was already run"
+    import copy
+
+    from django.test import override_settings
+
+    from config import settings as project_settings
+
+    caches = copy.deepcopy(project_settings.CACHES)
+    caches["default"]["LOCATION"] = "redis://127.0.0.1:6399/0"  # nothing listens there
+    with override_settings(CACHES=caches):
+        response = APIClient().post(WEBHOOK, message(7, "/id"), format="json", HTTP_X_TELEGRAM_BOT_API_SECRET_TOKEN=SECRET)
+    assert response.status_code == 200
+    assert bot.texts_to(7) == ["Sizning Telegram raqamingiz: 7"]
+
+
 # --- registration ----------------------------------------------------------------------------------------------
 
 def test_a_person_with_the_invite_code_registers_and_is_active(bot):

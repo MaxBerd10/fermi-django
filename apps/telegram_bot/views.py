@@ -33,7 +33,8 @@ class TelegramWebhookView(APIView):
         update_id = update.get("update_id")
         # Telegram resends an update it did not get an answer to in time: run each one once
         try:
-            if isinstance(update_id, int) and not cache.add(f"tg-update:{update_id}", 1, 3600):
+            # add() answers False only for a key that exists (a repeat); with the cache down django-redis answers None: handle the update
+            if isinstance(update_id, int) and cache.add(f"tg-update:{update_id}", 1, 3600) is False:
                 return Response({"ok": True})
         except Exception:  # cache down: handle the update anyway
             logger.warning("telegram dedupe cache unavailable")
