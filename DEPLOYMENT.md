@@ -48,8 +48,7 @@ set -a; source /etc/fermi-django.env; set +a
 .venv/bin/python manage.py collectstatic --noinput
 ```
 
-Create the first admin user (real production credentials, not the local-dev
-`admin`/`fermi-admin-2026` one used during development):
+Create the first admin user (real production credentials, never a shared or default password):
 
 ```bash
 .venv/bin/python manage.py createsuperuser
@@ -93,8 +92,7 @@ into it once before the site is actually usable.
    content — this replaces the need to run `migrate` against an empty
    database. Run `manage.py migrate` once afterward anyway, to apply
    anything added since the dump was taken.
-3. The dump also carries the local-dev admin account
-   (`admin`/`fermi-admin-2026`) — don't leave that live in production.
+3. The dump also carries the local-dev admin account — don't leave that live in production.
    Either `manage.py changepassword admin` to a real password, or delete
    it and create a proper one with `createsuperuser` (see above) instead.
 
