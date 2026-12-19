@@ -1646,6 +1646,7 @@ export default {
   "imentor.aiNoteShort": "Some questions may have been translated by an AI translator.",
   "imentor.topicLanguageHint": "This topic title has no translation: shown in {{language}}.",
   "test.loadError": "Failed to load data. Please try again.",
+  "test.imentorPaused": "The iMentor platform is paused for the winter break. Tests and cases will be available again when the new semester starts.",
   "test.questionOf": "Question {{current}} / {{total}}",
   "test.next": "Next question",
   "test.finish": "Finish",

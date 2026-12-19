@@ -5,6 +5,20 @@ import { normalizeUzbekText } from "@/lib/uzbekApostrophes";
 
 const BASE_URL = "/imentor-api";
 
+// iMentor answers 503 with a "paused for the holidays" page while the platform is switched off (e.g. the winter
+// break). That is not a fault of this site, so the pages say so instead of a generic loading error.
+export class ImentorPausedError extends Error {
+  constructor() {
+    super("iMentor is paused (503)");
+    this.name = "ImentorPausedError";
+  }
+}
+
+/** i18n key of the message a failed iMentor call should show. */
+export function imentorErrorKey(error: unknown): "test.imentorPaused" | "test.loadError" {
+  return error instanceof ImentorPausedError ? "test.imentorPaused" : "test.loadError";
+}
+
 export async function imentorGet<T>(path: string, params?: Record<string, string | number | boolean | undefined>): Promise<T> {
   if (!FEATURES.imentor) {
     // No iMentor API key configured for this deployment — fail immediately
@@ -23,6 +37,7 @@ export async function imentorGet<T>(path: string, params?: Record<string, string
 
   const response = await fetch(url.toString());
 
+  if (response.status === 503) throw new ImentorPausedError();
   if (!response.ok) {
     throw new Error(`iMentor API xatosi: ${response.status}`);
   }

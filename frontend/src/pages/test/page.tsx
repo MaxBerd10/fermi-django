@@ -5,6 +5,7 @@ import CatalogBrowser from "@/components/imentor/CatalogBrowser";
 import TopicExplorer from "@/components/imentor/TopicExplorer";
 import { subjectFullName, subjectInfo } from "@/lib/imentorCatalog";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { imentorErrorKey } from "@/api/imentorClient";
 import { getImentorTestStats, getImentorSampleQuestions } from "@/api/imentor";
 import { downloadTestResultPdf } from "@/lib/testResultPdf";
 import { imentorLanguage, languageCount, subjectsInLanguage } from "@/lib/imentorLanguage";
@@ -62,8 +63,8 @@ export default function TestPage() {
         // the open subject comes again in the new language (its name and department change with the language)
         setSubject((current) => (current ? data.find((s) => s.subject_code === current.subject_code) ?? current : current));
       })
-      .catch(() => {
-        if (!cancelled) setError(t("test.loadError"));
+      .catch((err) => {
+        if (!cancelled) setError(t(imentorErrorKey(err)));
       });
     return () => {
       cancelled = true;
@@ -96,9 +97,9 @@ export default function TestPage() {
         setAnswers({});
         setStage("quiz");
       })
-      .catch(() => {
+      .catch((err) => {
         if (run !== quizRun.current) return;
-        setError(t("test.loadError"));
+        setError(t(imentorErrorKey(err)));
         setStage("study");
       });
   }

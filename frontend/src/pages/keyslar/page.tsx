@@ -5,6 +5,7 @@ import CatalogBrowser from "@/components/imentor/CatalogBrowser";
 import TopicExplorer from "@/components/imentor/TopicExplorer";
 import { subjectInfo } from "@/lib/imentorCatalog";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { imentorErrorKey } from "@/api/imentorClient";
 import { imentorLanguage, languageCount, subjectsInLanguage, type ImentorLanguage } from "@/lib/imentorLanguage";
 import { getImentorKeyStats } from "@/api/imentor";
 import type { ImentorSubjectStat } from "@/types/imentor";
@@ -37,8 +38,8 @@ export default function KeyslarPage() {
         // the open subject comes again in the new language (its name and department change with the language)
         setSubject((current) => (current ? data.find((s) => s.subject_code === current.subject_code) ?? current : current));
       })
-      .catch(() => {
-        if (!cancelled) setError(t("test.loadError"));
+      .catch((err) => {
+        if (!cancelled) setError(t(imentorErrorKey(err)));
       });
     return () => {
       cancelled = true;

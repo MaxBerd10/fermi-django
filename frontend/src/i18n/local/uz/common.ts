@@ -1646,6 +1646,7 @@ export default {
   "imentor.aiNoteShort": "Baʻzi savollar sunʻiy intellekt tarjimoni yordamida tarjima qilingan boʻlishi mumkin.",
   "imentor.topicLanguageHint": "Bu mavzu nomining tarjimasi yoʻq: {{language}} tilida koʻrsatilmoqda.",
   "test.loadError": "Maʻlumotlarni yuklashda xatolik yuz berdi. Qayta urinib koʻring.",
+  "test.imentorPaused": "Qishki taʻtil davrida iMentor platformasi vaqtincha toʻxtatilgan. Testlar va keyslar yangi semestr boshlanishi bilan qayta ishga tushadi.",
   "test.questionOf": "Savol {{current}} / {{total}}",
   "test.next": "Keyingi savol",
   "test.finish": "Yakunlash",
